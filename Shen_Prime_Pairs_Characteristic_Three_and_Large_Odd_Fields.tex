@@ -1,0 +1,2149 @@
+\documentclass[11pt,reqno]{amsart}
+% Standalone mathematical preprint. Compile with pdfLaTeX until references settle.
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array,enumitem}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdfauthor={Zihao Shen},
+  pdftitle={Uniform prime pairs over fields of characteristic three and over large odd finite fields},
+  pdfsubject={Same-degree prime pairs over fixed finite fields},
+  pdfkeywords={function fields, twin primes, Cartier operator, factorization types},
+  pdfdisplaydoctitle=true,
+  pdfborder={0 0 0},
+  linkbordercolor={0 0 0},citebordercolor={0 0 0},urlbordercolor={0 0 0}
+}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\providecommand{\C}{}
+\renewcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Aff}{\mathbb{A}}
+\newcommand{\Proj}{\mathbb{P}}
+\newcommand{\Ee}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+
+% Calligraphic, Fraktur, Script, Sans-serif
+\newcommand{\M}{\mathcal{M}}
+\renewcommand{\P}{\mathcal{P}}
+\newcommand{\Pp}{\mathcal{P}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Rr}{\mathcal{R}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\Zz}{\mathcal{Z}}
+\newcommand{\Ent}{\mathcal{H}}
+\newcommand{\Ss}{\mathfrak{S}}
+\newcommand{\Cc}{\mathfrak{C}}
+\newcommand{\sfP}{\mathsf{P}}
+\newcommand{\scrR}{\mathscr{R}}
+
+% Indicators, differentials, and shorthand
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+% Operators
+\DeclareMathOperator{\Car}{Car}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\MV}{MV}
+\DeclareMathOperator{\Kl}{Kl}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\lc}{lc}
+\newcommand{\cSM}{c_{\mathrm{SM}}}
+
+\title[Prime pairs over fixed finite fields]{Uniform prime pairs over fields of characteristic three and over large odd finite fields}
+\newcommand{\institution}{University of Oxford}
+\author[Zihao Shen]{Zihao Shen\\\textit{\NoCaseChange{\institution}}}
+\address{\institution}
+\date{18 December 2026}
+\subjclass[2020]{Primary 11T55, 11N36; Secondary 11T23}
+\keywords{Function fields, twin primes, Cartier operator, factorization types, arithmetic progressions}
+
+\begin{document}
+\begin{abstract}
+We study monic irreducible polynomials $P$ of degree $n$ over a fixed
+finite field for which $P+h$ is irreducible, uniformly in $0\ne h$
+of degree less than $n$. Under the stated analytic and geometric
+hypotheses, we derive the Hardy--Littlewood asymptotic for $q=3^k$
+with $k\ge1$, for odd prime powers $q\ge389$, and for primes $q\ge331$.
+In characteristic three, the Cartier operator and the absolute trace
+also allow arbitrary unit slopes. For large odd fields we combine
+squarefree progression estimates with bounds on root multiplicities.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}\label{sec:intro}
+Let $q=p^f$ be a fixed odd prime power. Write $V_n=\{A\in\F_q[T]:\deg A<n\}$,
+with $\deg 0=-\infty$, and set $\M_n=T^n+V_n$. Denote the irreducibles in
+$\M_n$ by $\P_n$. For $\lambda\in\F_q^\times$ and
+$0\ne h\in(1-\lambda)T^n+V_n$, put
+\begin{equation}\label{eq:count}
+ N_{n,\lambda}(q;h)=\#\{P\in\P_n:\lambda P+h\in\P_n\}.
+\end{equation}
+The leading coefficient condition ensures that the second polynomial
+is monic of degree $n$. With $\lambda=1$ this is the ordinary twin-prime
+problem. The choice $\lambda=-1$ counts ordered representations of $h$
+as the sum of two elements of $\P_n$.
+
+For a nonzero polynomial $A$ let $|A|=q^{\deg A}$. For each monic
+irreducible $\pi$ the two forbidden residues are $0$ and $-h/\lambda$.
+They coincide exactly when $\pi\mid h$. Dividing their local survival
+probability by that for two independent samples gives
+\begin{equation}\label{eq:local}
+ \Ss_q(h)=
+ \prod_{\pi\mid h}(1-|\pi|^{-1})^{-1}
+ \prod_{\pi\nmid h}\left(1-\frac{1}{(|\pi|-1)^2}\right).
+\end{equation}
+The second product converges absolutely, since the number of monic
+irreducibles of degree $j$ is at most $q^j/j$. In particular
+$\Ss_q(h)\ge\Ss_q(1)>0$. Write
+\[
+ E_{n,\lambda}(h)=\frac{n^2 N_{n,\lambda}(q;h)}{q^n\Ss_q(h)}-1 .
+\]
+\begin{theorem}[Uniform asymptotics for translations]\label{thm:ordinary}
+Assume the hypotheses indicated in Table~\ref{tab:scope}.
+For each fixed field in that table, as $n$ runs through all positive
+integers,
+\begin{equation}\label{eq:ordinary}
+ \lim_{n\to\infty}\sup_h |E_{n,1}(h)|=0,
+\end{equation}
+where $0\ne h\in V_n$ ranges over the indicated family
+and $R(h)=\deg\rad h$ counts the distinct geometric roots of $h$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Ranges for ordinary shifts under the stated inputs.}\label{tab:scope}
+\begin{tabular}{@{}p{.32\linewidth}p{.40\linewidth}p{.20\linewidth}@{}}
+\toprule
+Field order & Restriction on $0\ne h\in V_n$ & Argument\\
+\midrule
+$3^k$, $k\ge1$ & None & \S\ref{sec:char3}\\
+Odd $q\ge389$, $p\ge5$ & None & \S\S\ref{sec:medium-large}--\ref{sec:extensions}\\
+Prime $337\le q<389$ & None & \S\ref{sec:multiplicity}\\
+$331$ & None & \S\ref{sec:anchor}\\
+\midrule
+$361$ & $R(h)\le 2n/5$ & \S\ref{sec:anchor}\\
+Prime $239\le q<331$, or $289$ & $\deg h\le n/2$, and $R(h)\le n/50$ for primes or $R(h)\le n/100$ for $289$ & \S\ref{sec:anchor}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two kinds of uniformity}
+A bound for a fixed $h$ allows its threshold degree to depend on $h$.
+In \eqref{eq:ordinary} the threshold may depend on $q$ and the tolerance
+alone. In particular, $h$ need not be squarefree, and $h'=0$ is permitted.
+We never take a supremum over field orders. For example, every fixed
+nonzero shift eventually satisfies $R(h)\le 2n/5$ over $\F_{361}$, whereas
+a squarefree shift of degree $n-1$ eventually violates the restriction.
+
+The characteristic-three argument gives a further conditional conclusion
+for all unit slopes. It includes Goldbach targets of leading coefficient
+$2$. In the large-field part we use only $Y=X+h$. Changing the slope
+changes the degree of the shift and the leading coefficient in elimination
+identities. The reversal and reciprocity identities below alone do not
+extend the large-field geometric estimates to this larger family.
+
+\subsection{Organization and dependencies}
+The fixed-field problem concerns growing degrees, as in the work of
+Sawin and Shusterman~\cite{SawinShusterman2022}. The two main reductions
+use different information. In characteristic three, we transport
+the linear algebra underlying the prime-field calculation
+of~\cite{Shen2026F3} and identify the averaged estimates needed
+after that transport. For larger fields, the variable that
+controls the progression error is the degree left after imposing the
+modulus in Sawin's theorem~\cite{Sawin2024}. Near the middle degrees
+one also needs estimates for flags of roots.
+
+The stated hypotheses specify the assumptions of each implication. Proof sketches for these estimates record
+the argument in the working drafts and identify the points at which
+uniformity is needed.
+
+
+\section{Factorization measures and the leading coefficient}\label{sec:setup}
+For a polynomial $A$ let $\omega(A)$ count its distinct prime divisors
+and let $p^-(A)$ be the least degree of a prime divisor, with
+$p^-(1)=+\infty$. We use the polynomial M\"obius function $\mu$.
+The symbol $\mathcal P_n$ denotes the set of primes, whereas the measure $\mathcal P$
+below has no degree subscript when the parameters are understood.
+\subsection{Rough squarefree types and discrepancy \texorpdfstring{$\D$}{D}}\label{subsec:measures}
+Fix an odd prime power $q = p^f$ ($p \ge 3$), a degree $n \ge 1$, a cutoff parameter $\kappa \in (0, 1/100)$, and set $y := \lfloor \kappa n \rfloor$. Write $R_y(A) := \one_{\{p^-(A) > y\}}$ for the indicator of $y$-rough polynomials. Given $\lambda \in \F_q^\times$ and an admissible target $0 \ne h \in (1-\lambda)T^n + V_n$, define the normalized rough squarefree coprime pair measure $\P = \P_{n,\lambda,h,\kappa}$ on pairs of degree-$n$ factorization types by assigning weight
+\[
+  \mathfrak{w}_h := \frac{n^2}{q^n\,\Ss_q(h)}
+\]
+to each pair $(X, Y) \in \M_n^2$ satisfying $Y = \lambda X + h$, $R_y(XY) = 1$, $\mu^2(XY) = 1$, and $(X, Y) = 1$, where each irreducible factor of $X$ or $Y$ is recorded by its degree (with equal-degree factors treated as labelled when selecting subsets).
+
+Define the independent comparison measure $\Lambda_\kappa$ on degree-$n$ factorization types with all parts $> y$ by
+\begin{equation}\label{eq:lambda-kappa-def}
+  \Lambda_\kappa(X) := n\,w(X),
+  \qquad
+  w(X) := \prod_{j > y} \frac{1}{j^{b_j}\,b_j!},
+\end{equation}
+where $b_j$ denotes the multiplicity of degree-$j$ parts in $X$ ($\sum_{j > y} j b_j = n$). The signed discrepancy measure is
+\begin{equation}\label{eq:discrepancy-def}
+  \D = \D_{n,\lambda,h,\kappa} := \P - \Lambda_\kappa \otimes \Lambda_\kappa.
+\end{equation}
+For pattern functions $F, G$, we write $\D(F, G) := \int F(X)G(Y)\dd\D(X, Y)$. For a labelled subset $S \subseteq X$ (equivalently a monic divisor $S \mid X$ in the rough squarefree model), set $m(S) := \deg S / n$ and $\mu(S) := (-1)^{\# S}$. We use the operators
+\begin{align}
+  \Gamma_f(X) &:= \sum_{S \subseteq X} f(m(S))\,\mu(X/S), \label{eq:Gamma-def}\\
+  Z_{I, f}(X) &:= \mu(X)\sum_{\substack{S \subseteq X \\ m(S) \in I}} \mu(S) f(S)
+                = \sum_{\substack{S \subseteq X \\ m(S) \in I}} f(S)\,\mu(X/S), \label{eq:ZIf-def}\\
+  T(X) &:= \sum_{\substack{S \subseteq X \\ m(S) \le 1/2}}' \mu(S),
+  \qquad
+  U_2(X) := \sum_{\substack{S \subseteq X,\; \# S = 2 \\ m(S) \le 1/2}}' 1, \label{eq:T-U2-def}
+\end{align}
+where a prime on a sum indicates weight $1/2$ at the exact half-degree boundary $m(S) = 1/2$, and $f(S)$ may be a bounded (or $C^{\# S}$-bounded) function of the marked factorization type $S$. Let $\sfP(X) := \one_{\{\omega(X) = 1\}}$ be the prime indicator. Under $\Lambda_\kappa$, the single-part type $(n)$ has mass $n \cdot (n \cdot 1!)^{-1} = 1$, while in $\P(\sfP, \sfP)$ the coprimality constraint $(X, Y) = 1$ excludes at most the unique fixed point $X = Y = (1-\lambda)^{-1}h$ when $\lambda \ne 1$ (and nothing when $\lambda = 1$). Consequently,
+\begin{equation}\label{eq:D-PP-link}
+  \D(\sfP, \sfP) = \frac{n^2\,N_{n,\lambda}(q; h)}{q^n\,\Ss_q(h)} - 1 + O_q(n^2 q^{-n}),
+\end{equation}
+uniformly over all $\lambda \in \F_q^\times$ and all admissible $h$.
+
+\begin{definition}[Asymptotic limit convention $o_*(1)$ and $\simeq$]\label{def:ostar}
+We write $E = o_*(1)$, and $A \simeq B$ for $A - B = o_*(1)$, to mean that
+\[
+  \lim_{\kappa \downarrow 0} \limsup_{n \to \infty}
+  \sup_{\lambda \in \F_q^\times} \sup_{0 \ne h \in (1-\lambda)T^n + V_n} |E| = 0,
+\]
+and likewise $\limsup_* |E| := \lim_{\kappa \downarrow 0}\limsup_{n \to \infty}\sup_{\lambda, h} |E|$. Whenever a proof introduces a finite grid, interval cutoff, or auxiliary margin parameter (such as $\tau, \epsilon, \eta, \nu$), that parameter is held \emph{fixed} while taking $n \to \infty$ followed by $\kappa \downarrow 0$, and is sent to $0$ only after the $o_*(1)$ limit.
+\end{definition}
+From \S\ref{sec:medium-large} onward the set of slopes in this
+convention is the singleton $\{1\}$. For a restricted family of shifts,
+all suprema refer to that family.
+
+We use the following positive moment estimate as an input, with the
+weights and orientations appropriate to each application
+\cite{Shen2026F3,Chen2026}. For every fixed $C\ge1$,
+\begin{equation}\label{eq:exp-moment}
+  \limsup_{n \to \infty} \sup_{\lambda, h}
+  \big(\P + \Lambda_\kappa \otimes \Lambda_\kappa\big)\big(C^{\omega(X) + \omega(Y)}\big)
+  \ll_{q, C} \kappa^{-O_C(1)},
+\end{equation}
+which permits truncating any fixed-base exponential weight at $\kappa^{-B_*}$ (paying $O(\kappa^{B_* - O_C(1)})$ by Cauchy--Schwarz) before applying bounded-weight estimates with arbitrary saving power $\kappa^{B_0}$ ($B_0 > B_*$).
+
+\subsection{Reversal and additive reciprocity}\label{subsec:slope-goldbach}
+Swapping the two polynomials $(X, Y) \mapsto (Y, X)$ replaces $(\lambda, h)$ by $(\lambda^{-1}, -\lambda^{-1}h)$. Because $(1 - \lambda^{-1})T^n + V_n = -\lambda^{-1}((1-\lambda)T^n + V_n)$ and $\Ss_q(-\lambda^{-1}h) = \Ss_q(h)$, the family of admissible pairs $(\lambda, h)$ is invariant under endpoint reversal. For binary Goldbach ($\lambda = -1$), reversal is the exact involution $(-1, h) \mapsto (-1, h)$.
+For $\lambda\ne1$ one has $\deg h=n$. The coefficient of $T^n$
+then affects the additive phase after reciprocity.
+Fix the standard nontrivial additive character $\psi_0(a) := \exp(2\pi i \Tr_{\F_q/\F_p}(a)/p)$ on $\F_q$, set $e_\infty(z) := \psi_0([T^{-1}]z)$ for $z \in \F_q((T^{-1}))$, and write $e_M(x) := e_\infty(x/M)$ for monic $M \in \F_q[T]$, where denominators inside $e_M$ denote modular inverses modulo $M$.
+
+\begin{proposition}[Degree-$n$ additive reciprocity and unit-slope transfer]\label{prop:add-recip}
+Let $q = p^f$ ($p \ge 3$), $\lambda \in \F_q^\times$, and $0 \ne h \in (1-\lambda)T^n + V_n$. Let $W, M, D_0, B \in \F_q[T]$ be monic polynomials with $(WM, D_0 B) = 1$ and $\deg(W M D_0 B) = n + H$ for an integer $H \ge 1$. Then for every $t \in V_H$,
+\begin{equation}\label{eq:add-recip-exact}
+  \psi_0\!\big(-[T^{H-1}]t\big)\, e_{WM}\!\left(\frac{ht}{D_0 B}\right)
+  \;=\;
+  \psi_0\!\big(-\lambda [T^{H-1}]t\big)\, e_{D_0 B}\!\left(\frac{-ht}{WM}\right).
+\end{equation}
+In particular, the swapped leading-digit phase $\psi_0(-\lambda [T^{H-1}]t)$ has modulus $1$ and depends solely on $[T^{H-1}]t$, independently of $W, M, D_0, B$.
+\end{proposition}
+
+\begin{proof}
+By partial fractions (Chinese Remainder Theorem modulo $WM$ and $D_0 B$), there exist unique representatives $u \bmod WM$ and $v \bmod D_0 B$ such that
+\[
+  \frac{ht}{W M D_0 B} - \frac{u}{WM} - \frac{v}{D_0 B} \in \F_q[T],
+\]
+where $u \equiv ht (D_0 B)^{-1} \pmod{WM}$ and $v \equiv ht (WM)^{-1} \pmod{D_0 B}$. Taking the residue $[T^{-1}]$ at $\infty$ gives
+\[
+  [T^{-1}]\frac{ht}{W M D_0 B}
+  = [T^{-1}]\frac{u}{WM} + [T^{-1}]\frac{v}{D_0 B},
+\]
+so $e_{WM}(ht/(D_0 B))\,e_{D_0 B}(ht/(WM)) = e_\infty(ht/(W M D_0 B))$. Since $W, M, D_0, B$ are monic with total degree $n + H$, while $\deg(ht) \le n + H - 1$ with leading coefficient $[T^{n+H-1}](ht) = ([T^n]h)([T^{H-1}]t) = (1 - \lambda)[T^{H-1}]t$, we obtain
+\[
+  e_\infty\!\left(\frac{ht}{W M D_0 B}\right) = \psi_0\!\big((1 - \lambda)[T^{H-1}]t\big).
+\]
+Multiplying by $\psi_0(-[T^{H-1}]t)$ and noting that $e_{D_0 B}(ht/(WM))^{-1} = e_{D_0 B}(-ht/(WM))$ gives~\eqref{eq:add-recip-exact}.
+\end{proof}
+
+\section{Characteristic three and its finite extensions}
+\label{sec:char3}
+
+We first state the implication for a full family of unit slopes.
+The four integrated estimates in Hypothesis~\ref{inp:four} are the assumptions
+of the implication. The algebra and the intermediate estimates below
+describe the proposed passage from the prime field to an extension.
+We use the prime-field argument of~\cite{Shen2026F3} as a reference
+for the estimates that require this passage.
+
+Throughout this section, fix $q = 3^f$ ($f \ge 1$) and write $k = \mathbb{F}_q$, $A = k[T]$, $V_j = \{u \in A : \deg u < j\}$, $\mathcal{M}_j = T^j + V_j$, and $\mathcal{P}_j$ for the set of monic irreducibles in $\mathcal{M}_j$. For $F \in A \setminus \{0\}$ we write $|F| = q^{\deg F}$; the M\"obius function $\mu(F)$ is defined on non-monic polynomials by dividing first by the leading coefficient. All vector-space dimensions, ranks, and duals are taken over~$k$, and implied constants may depend on~$q$ (we make no claim of uniformity in~$f$).
+
+\begin{theorem}[All unit slopes, conditional]
+\label{thm:char3-main}
+Under Hypothesis~\ref{inp:four}, fix $q = 3^f$ with $f \ge 1$. Uniformly over all $\lambda \in \mathbb{F}_q^\times$ and all $0 \ne h \in (1 - \lambda)T^n + V_n$,
+\[
+  N_{n,\lambda}(q; h)
+  := \#\{X \in \mathcal{P}_n : \lambda X + h \in \mathcal{P}_n\}
+  = \frac{q^n}{n^2}\,\mathfrak{S}_q(h)\bigl(1 + o_q(1)\bigr)
+  \qquad (n \to \infty),
+\]
+where the singular series is
+\[
+  \mathfrak{S}_q(h)
+  := \prod_{\pi \mid h}\bigl(1 - |\pi|^{-1}\bigr)^{-1}
+     \prod_{\pi \nmid h}\bigl(1 - (|\pi| - 1)^{-2}\bigr).
+\]
+Equivalently, for all $\alpha, \beta \in \mathbb{F}_q^\times$ and all $0 \ne H \in (\alpha + \beta)T^n + V_n$, the number of pairs $(X, Y) \in \mathcal{P}_n^2$ with $\alpha X + \beta Y = H$ equals $(q^n / n^2)\mathfrak{S}_q(H)(1 + o_q(1))$ uniformly in $(\alpha, \beta, H)$.
+\end{theorem}
+
+The equivalent statement follows by setting $\lambda = -\alpha/\beta$ and $h = H/\beta$, since scaling $H$ by a unit leaves $\mathfrak{S}_q(H)$ invariant. Setting $\lambda = 1$ yields the uniform twin-prime asymptotic for all $0 \ne h \in V_n$ (including $h' = 0$), while $\lambda = -1$ yields the exact same-degree binary Goldbach asymptotic for all $h \in 2T^n + V_n$. Throughout, the limit order is fixed: we fix $q = 3^f$, fix a small roughness parameter $\kappa > 0$ with $y = \lfloor \kappa n \rfloor$, take $\limsup_{n\to\infty}\sup_{\lambda, h}$, and finally let $\kappa \downarrow 0$; we denote any quantity vanishing in this iterated limit by $o_*(1)$.
+
+\subsection{Four integrated estimates}
+A mark is a subset $S$ of the labelled prime factors. Its mass is
+$s=\deg S/n$. In an unsigned test we sum $\mu(S)f(s)$, whereas a
+signed scalar test sums $\mu(X/S)f(s)$. The selected factors themselves
+carry no additional factorization weight in the second test. Write
+$\#X$ for the number of parts of the type. The discrepancy of two
+tests is their integral against $\D$.
+
+\begin{hypothesis}[Integrated estimates in characteristic three]\label{inp:four}
+We require the following estimates after summation over the indicated
+degrees, in both orientations, with fixed positive margins. Coefficients
+may include bounded piecewise linear functions restricted to intervals.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $s\le9/20$, an unsigned test paired with a function of the
+entire opposite type has discrepancy $o_*(1)$.
+\item A type function supported on least part of mass $<d$ paired with
+a signed scalar mark of mass $u>0$ has discrepancy $o_*(1)$ if
+$3d<1+u$ and $d+2u<1$. The whole-type functions in these first
+two assertions may be $O(2^{\#X})$ on their own endpoint.
+\item Two signed scalar tests of ordered masses $v\ge w\ge0$,
+$0<v\le1/2$, have discrepancy $o_*(1)$ if $1-v-w$ and $2-5v+w$
+are bounded below by positive constants. The estimate includes
+a single empty mark and the sum over the positive near-diagonal band.
+\item For $17/50\le w\le v\le11/20$ set $R=1-v$, $c=1-w$ and
+$H=1-v-w$. If
+\[
+ \min\{R-3H,\ c-4H,\ 4c-3R-6H,\ 3R-2c\}\ge\xi>0,
+\]
+the discrepancy of two signed scalar marks is $o_*(1)$, also with
+a bounded weight on the two degrees. This includes $H\le0$.
+\end{enumerate}
+\end{hypothesis}
+
+Each small error here must be uniform in the admissible pair
+$(\lambda,h)$. With arbitrary powers of $\kappa$ available for bounded
+weights, truncation follows using the moment with $C=4$ in
+\eqref{eq:exp-moment}. The details below separate identities over $k$
+from the uniform estimates for the averages. In particular the
+reflection argument requires an estimate after the sieve has been
+inserted. Primitivity of the trace pairing alone gives no such bound.
+
+\subsection{Inverse Frobenius, semilinear Cartier operator, and trace pairing}
+\label{subsec:char3-alg}
+
+Let $\iota : k \to k$, $\iota(a) = a^{3^{f-1}}$, be the inverse cubic Frobenius automorphism of~$k$. For any $P = \sum_j a_j T^j \in A$,
+\[
+  P^3 = \sum_j a_j^3 T^{3j}, \qquad
+  \sum_j a_j T^{3j} = \Bigl(\sum_j \iota(a_j) T^j\Bigr)^3.
+\]
+Thus $V_b^3 = \operatorname{span}_k\{T^{3j} : 0 \le j < b\}$ is an ordinary $k$-linear subspace of~$A$, while $P \mapsto P^3$ is additive and Frobenius-semilinear on scalars. Because $k$ is perfect, $k(T)^3 = k(T^3)$, and $\{1, T, T^2\}$ is a basis of $k(T)$ over $k(T)^3$. We define the Cartier operator $\mathcal{C} : k(T) \to k(T)$ by
+\[
+  \mathcal{C}(z_0^3 + T z_1^3 + T^2 z_2^3) = z_2.
+\]
+Then $\mathcal{C}(H^3 Z) = H \mathcal{C}(Z)$ and $\mathcal{C}(a Z) = \iota(a)\mathcal{C}(Z)$ for $a \in k$. Moreover, $\mathcal{C}(Z) = 0$ if and only if $Z$ is a derivative in $k(T)$: indeed, $(z_0^3+Tz_1^3+T^2 z_2^3)'=z_1^3-Tz_2^3$ has zero $T^2$ component in this basis. Conversely, $(T z_0^3 - T^2 z_1^3)' = z_0^3 + T z_1^3$. In Laurent expansion at $\infty$, $\mathcal{C}(Z)$ extracts the coefficients of $T^{3j+2}$ and applies $\iota$ to each coefficient to form the coefficient of $T^j$.
+
+We parametrize the additive characters of $V_m$ via the absolute trace:
+\[
+  \psi(a) := \exp\!\bigl(2\pi i\,\operatorname{Tr}_{k/\mathbb{F}_3}(a)/3\bigr), \qquad
+  \chi_\xi(x) := \psi(\xi(x)) \quad (\xi \in \operatorname{Hom}_k(V_m, k)).
+\]
+The trace polynomial $\sum_{j=0}^{f-1} X^{3^j}$ has degree $3^{f-1} < q$, so $\operatorname{Tr}_{k/\mathbb{F}_3} : k \to \mathbb{F}_3$ is nonzero and surjective even when $3 \mid f$ (where $\operatorname{Tr}_{k/\mathbb{F}_3}(1) = 0$). Consequently, for every $k$-linear subspace $W \subseteq V_m$,
+\begin{equation}
+\label{eq:char3-orthog}
+  \chi_\xi|_W \equiv 1 \iff \xi|_W = 0,
+\end{equation}
+because any nonzero $k$-linear functional on $W$ surjects onto~$k$. By counting, $\xi \mapsto \chi_\xi$ identifies $\operatorname{Hom}_k(V_m, k)$ with the full character group of $V_m$. Crucially, Frobenius invariance of the trace gives the pullback rule
+\begin{equation}
+\label{eq:char3-frob-pullback}
+  \psi\!\Bigl(\sum_j a_j z_j^3\Bigr) = \psi\!\Bigl(\sum_j \iota(a_j) z_j\Bigr).
+\end{equation}
+
+\subsection{Smooth Cartier numerators and twisted module duality}
+\label{subsec:char3-smooth}
+
+We extend the smooth-numerator lemma of~\cite{Shen2026F3} (building on~\cite{Chen2026}) to arbitrary $q = 3^f$. Throughout, a polynomial is \emph{$\theta n$-smooth} if all of its irreducible factors have degree at most $\theta n$.
+
+\begin{lemma}[Smooth Cartier numerators in {$\mathbb{F}_{3^f}[T]$}]
+\label{lem:char3-smooth}
+Fix $c_0, C_0, \theta > 0$ and $q = 3^f$. Let $B \in A$ be monic and squarefree of degree $b \le C_0 n$, all of whose prime factors have degree $> \tau n$. Let $c_0 n \le d \le C_0 n$ with $d \not\equiv 2 \pmod 3$, set $L = 2b + d$, and let $I = J^3$ be a monic cube of degree~$i$ with $\ell \ge 0$ fixed. For $\tau > 0$ sufficiently small and $n \gg_{q,\theta,c_0,C_0,i,\ell,\tau} 1$, in every nonempty class of $K \in \mathcal{M}_L$ with prescribed residue modulo~$I$, prescribed $\ell$ coefficients immediately below $T^L$, and $\mathcal{C}(K/B^2) = 0$, the proportion of $K$ that are coprime to~$B$ and $\theta n$-smooth is $\gg_{q,\theta,c_0,C_0} \tau^2$.
+\end{lemma}
+
+\begin{proof}
+We summarize the twisted module duality and second-moment argument over $k = \mathbb{F}_{3^f}$, highlighting the Frobenius-semilinear adjustments relative to $\mathbb{F}_3$.
+
+\emph{Step~1: Class size and twisted duality.}
+For any difference $K - K' = I Z$ with $Z \in V_{L-i-\ell}$, the rule $\mathcal{C}(J^3 Z/B^2) = J \mathcal{C}(Z/B^2)$ reduces the condition to $\mathcal{C}(Z/B^2) = 0$. The polynomial part of $Z/B^2$ imposes $a_* = \lfloor (d - i - \ell)/3 \rfloor$ linear conditions (vanishing of $T^{3j+2}$ terms). In the partial-fraction expansion over $\overline{k}$, every double pole $(T-\alpha)^{-2}$ integrates directly, while in characteristic~$3$ (where $-2 = 1$) the vanishing of the simple pole at each root $\alpha$ of~$B$ is equivalent to $Z' - (B''/B')Z \equiv 0 \pmod B$, imposing $b$ independent $k$-linear conditions (integrating conjugate poles with zero integration constant produces a rational antiderivative over~$k$). Hence every nonempty class has cardinality exactly $q^{L - i - \ell - b - a_*}$ (when $B = 1$, all pole conditions are omitted).
+
+For $c \in A/(B)$, set $c^* := B''/B' - c \bmod B$ and
+\[
+  \mathcal{L}(c) := \{P \in A : P' \equiv c P \pmod B\}.
+\]
+Endow $A$ with the twisted $A$-module scalar action $U \cdot P := U^3 P$. The map $P \mapsto P' - cP \bmod B$ surjects onto the twisted module $A/(B)$ (fixing $P \bmod B$ and adding $BH$ adjusts $P' \bmod B$ arbitrarily). By the Chinese remainder theorem, $A/(B) \cong \prod_{\pi \mid B} K_\pi$; applying the inverse cubic Frobenius $x \mapsto x^{3^{f\deg\pi - 1}}$ on each factor yields an $A$-module isomorphism from the twisted quotient $A/(B)$ to the ordinary module $A/(B)$. Thus $\mathcal{L}(c)$ is a free rank-$3$ $A$-module whose basis matrix with respect to $\{1, T, T^2\}$ has determinant $u B$ for some $u \in k^\times$. Selecting in each degree class modulo~$3$ a monic element $U_h \in \mathcal{L}(c)$ of minimal degree $l_h = \deg U_h$ ($0 \le h \le 2$) gives a basis of $\mathcal{L}(c)$ (leading-coefficient elimination uses cube roots in~$k$).
+
+The pairing $(P, Q) \mapsto \mathcal{C}(PQ/B^2)$ takes polynomial values on $\mathcal{L}(c) \times \mathcal{L}(c^*)$ because $c + c^* = B''/B'$ cancels all simple poles at roots of~$B$, and it is strictly $A$-bilinear under the twisted action. On the ambient $k(T)^3$-basis $\{1, T, T^2\}$, multiplication by $B^{-2}$ has matrix $M$ satisfying $M^3 = B^{-2}\operatorname{Id}_3$, hence $\det M = B^{-2}$. This cancels the determinants $u B$ and $u^* B$ of $\mathcal{L}(c)$ and $\mathcal{L}(c^*)$, so the pairing is unimodular. Let $\{U_h^*\}$ be the dual basis of $\mathcal{L}(c^*)$. For the unique $r$ with $\deg(U_r U_h^*/B^2) \equiv 2 \pmod 3$, the leading term survives $\mathcal{C}$, forcing $r = h$, $U_h^*$ monic, and $l_h^* = 2b + 2 - l_h$ (hence $\sum_h l_h = \sum_h l_h^* = 3b + 3$). Writing $P = \sum_h U_h x_h^3$ and $Q = \sum_h U_h^* y_h^3$, we obtain the ordinary dot product
+\[
+  \mathcal{C}(PQ/B^2) = \mathbf{x} \cdot \mathbf{y}.
+\]
+
+\emph{Step~2: Balanced classes and equidistribution.}
+Fix $\xi \ll \tau^2$ and call a class $c \in A/(B)$ \emph{balanced} if all six degrees $l_h, l_h^*$ lie in $[b - \xi n, b + 2 + \xi n]$. By duality $c \leftrightarrow c^*$, for an unbalanced class one of $\mathcal{L}(c)$ and $\mathcal{L}(c^*)$ admits a nonzero $P$ with $\deg P < b - \xi n$. Relabel the short side by $c$, at a cost of at most a factor of two. Setting $G = (P, B)$ gives $G^2 \mid P$ and determines $c \bmod (B/G)$, so the number of unbalanced classes is at most $q^{b - \xi n + O(1)} \sum_{G \mid B} |G|^{-1} = q^{b - \xi n + o(n)}$. For a balanced class and $H > \max_h l_h$, the monic slice $\mathcal{L}(c) \cap \mathcal{M}_H$ has $\lceil (H - l_h)/3 \rceil$ free coordinates in $x_h$, with sum $\sum_h \lceil (H - l_h)/3 \rceil = H - b$.
+
+Set $a_0 = \lfloor d/3 \rfloor$, $\tau^2 n \le j \le 2\tau^2 n$, $z = a_0 + j$, $w = d - z$, $H_P = b + w$, $H_Q = b + z$. Following the prime-product construction of~\cite{Shen2026F3}, choose $\gg q^{H_P}/n$ squarefree products $P \in \mathcal{M}_{H_P}$ coprime to~$B$ of primes in disjoint subintervals of $[\rho_1 n, \theta n]$ of length $\gg n$, and similarly form a set of products $Q \in \mathcal{M}_{H_Q}$ with an additional arbitrary monic factor of degree $r_0 \in [\rho n, 2\rho n]$ ($2\rho < \min(\rho_1, z/(2n))$), yielding a bounded nonnegative weight $w_Q$ of mean~$1$. Every $K = PQ$ has $O(1)$ such representations across all~$j$.
+
+Set $W(Q) = w_Q(Q)\mathbf{1}_{(Q, B) = 1} - 1$. For $\deg M, h' \le \eta n$ ($\eta = \tau/1000$), let $\mathcal{A}$ record $(y_r \bmod M)_{r=0}^2$ and the top $h'$ free coefficients of each $y_r$. We pass first to $Q \bmod M^3$ and $h = 3h'$ top coefficients ($3\deg M + h \le \eta_0 n$, $\eta_0 = \tau/100$). On a balanced class, the unweighted distribution of $Q$ is exact modulo $M^3$ and $h$ top coefficients (difference kernel $M^3(\mathcal{L}(c^*) \cap V_{H_Q - 3\deg M - h})$). For the prime factors of~$Q$, consider the multiplicative map
+\[
+  U \longmapsto \bigl(U'/U \bmod B,\ U \bmod M^3,\ T^{-\deg U} U \bmod T^{-h-1}\bigr).
+\]
+For $(B,M)=1$ this map is onto the product of the additive
+group $A/(B)$, the unit group modulo $M^3$ and the group of leading
+units through depth $h$. To prescribe the first coordinate $b_0$,
+take $U=1+BV$ modulo $B^2$ and solve $B'V=b_0$ modulo $B$.
+The other coordinates are independent by the Chinese remainder
+theorem and the freedom in the leading coefficients for large degree.
+Characters of this product pull back to Hayes characters with finite
+modulus $B^2M^3$ and depth $h$. The trace pairing supplies every
+additive character of $A/(B)$. By the Hayes--Weil prime sum bound, each nonprincipal character averages to at most $q^{-(H_Q - r_0)/2 + o(n)}$; multiplying back the unconstrained monic factor of degree~$r_0$ makes the middle component uniform on all of $A/(M^3)$, and Parseval over the group of order $\le q^{b + \eta_0 n}$ gives total $L^1$ bias $\ll q^{(\eta_0 n - z + r_0)/2 + o(n)} + q^{-\tau n + o(n)}$. Restricting to balanced classes and applying Markov's inequality over the $q^{\eta_0 n + o(n)}$ choices of $(M, h)$ yields
+\[
+  \mathbb{E}_{\mathbf{y}}\bigl|\mathbb{E}(W(Q) \mid \mathcal{A})\bigr| \le q^{-\tau n / 8}
+\]
+outside a $q^{-\Omega(\tau n)}$-fraction of balanced classes (since $Q \bmod M^3$ determines each $y_r \bmod M$ via inverse Frobenius and the dual basis matrix modulo~$M$, and $3h'$ top coefficients determine the top $h'$ free coordinates of each $y_r$). The surviving classes still contain $\gg q^{H_P}/n$ chosen products~$P$.
+
+\emph{Step~3: Dot-product solutions and second moment.}
+Set $m_0 = w/3$, $k_0 = z/3$, $e = 1 + \xi n + i + \ell$. For a primitive triple $\mathbf{x}$ with $M_x = \max_h \deg x_h = m_0 + O(e)$ (guaranteed for squarefree~$P$), the solution module $\{\mathbf{y} : \mathbf{x} \cdot \mathbf{y} = 0\}$ has a basis with linearly independent leading vectors of degrees $r_1 \le r_2$, $r_1 + r_2 = M_x$ (their cross product is a scalar multiple of $\mathbf{x}$), so the space of solutions of degree $\le b_1$ has $k$-dimension $(b_1 + 1 - r_1)_+ + (b_1 + 1 - r_2)_+$. Discarding $\mathbf{x}$ with $r_2 > k_0 - C e$ loses at most $q^{w - j + O(e + \log n)}$ points per box (since $2k_0 - m_0 = j + O(1)$). For each retained~$P$, $(P, I) = 1$ determines $Q \bmod I$ and $\ell$ top coefficients (a box of size $q^{z - i - \ell}$), and on differences $I Q_1$ the map $\mathbf{y}_1 \mapsto \mathbf{x} \cdot \mathbf{y}_1$ surjects onto $V_{a_*}$ because the minimal uniform degree bound $k_{\mathrm{in}} = k_0 + O(e) \ge r_2$ and the leading coordinate $x_{r_*}$ is monic; hence there are exactly $q^{z - i - \ell - a_*}$ unweighted solutions.
+
+Partitioning each class into at most $q^{i+\ell}$ slices according to the data of~$P$, let $W_1$ be $W$ multiplied by the indicator of the required $Q$-data (which satisfies the same conditional bias bound for $\deg M, h' \le \eta n/2$), and consider
+\[
+  \mathcal{E} := q^{-2z} \sum_{\mathbf{x}\text{ primitive}}
+  \Bigl|\sum_{\mathbf{y} : \mathbf{x} \cdot \mathbf{y} = 0} W_1(Q)\Bigr|^2.
+\]
+Expanding the square:
+\begin{enumerate}
+\item Proportional pairs $(\mathbf{y}, \widetilde{\mathbf{y}})$ contribute at most $q^{-2j + O(e + \log n)}$.
+\item Non-proportional pairs uniquely determine primitive $\mathbf{x}$ by normalizing $\mathbf{D} = \mathbf{y} \times \widetilde{\mathbf{y}}$ at coordinate $r_*$; the gcd degree $s_* = \deg D_{r_*} - m_* \in [0, j + O(e)]$ and the box bounds on $D_h$ are determined by the top $j + O(e)$ free coordinates of $\mathbf{y}, \widetilde{\mathbf{y}}$. Expanding the exact gcd condition via $\sum \mu(A_2)$ over monic $A_1, A_2$ with $\deg A_1 = s_*$ and $A_1 A_2 \mid \mathbf{D}$, truncating $\deg(A_1 A_2) > 2j$ costs at most $q^{-2j + O(e) + o(n)}$ (as the primitive normal vector has degree $M_0 \le 2k_0 - 2j + O(e)$).
+\item Each retained term fixes $\widetilde{\mathbf{y}}$ and depends only on $\mathbf{y} \bmod A_1 A_2$ and $j + O(e)$ top free coordinates; for $2j, j + O(e) \le \eta n/2$ each contributes $O(q^{-\tau n/8})$, multiplied by $q^{2j + o(n)}$ divisor choices.
+\end{enumerate}
+Choosing $4j < \tau n / 8$ and $O(e) \le j/4$ yields $\mathcal{E} \ll q^{-j - \Omega_\tau(n)}$. Cauchy--Schwarz over the $q^{b + i + \ell}$ slices beats the main term $q^{b + w + z - i - \ell - a_*}/n$ by an exponential factor. Summing over $\gg \tau^2 n$ values of~$j$ and dividing by the bounded multiplicity, $\|w_Q\|_\infty$, and the class size $q^{L - i - \ell - b - a_*}$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Critical polynomial image and degree-drop interface]
+\label{lem:char3-wronskian}
+Let $B \in A$ be monic squarefree of degree $b \le C_0 n$ with all prime factors of degree $> \kappa n$, and set $W(B, U) := B U' - B' U$. Then for every integer $d_1 \ge 1$,
+\[
+  W(B, V_{b + d_1}) = \{Z \in V_{2b + d_1 - 1} : \mathcal{C}(Z/B^2) = 0\},
+\]
+and $W(B, I U) = I W(B, U)$ for any cube $I = J^3$. Moreover, if $U$ is uniform with $\deg U = b + d_0$ ($d_0 \asymp n$), prescribed nonzero leading coefficient, prescribed next $l$ coefficients, and prescribed residue modulo~$I$ ($i = \deg I$, with $i, l$ fixed), then in every nonempty image class of $W(B, U)$ the probability that $W(B, U) \ne 0$, $(W(B, U), B) = 1$, and $W(B, U)$ is $\theta n$-smooth is $\gg_{q,\theta,c_0,C_0} \kappa^2$.
+\end{lemma}
+
+\begin{proof}
+The image description follows from $(U/B)' = W(B, U)/B^2$ and the partial-fraction integration of Step~1 of Lemma~\ref{lem:char3-smooth}. Under the prescribed data on~$U$, $W(B, U)$ is uniform on an affine translate of $I W(B, V_{b + d_0 - i - l})$, characterized by its residue modulo~$I$, its coefficients of degree $\ge 2b + d_0 - 1 - l$, and $\mathcal{C}(K/B^2) = 0$.
+
+If all fixed top coefficients of $W(B, U)$ vanish, choose the largest $e < b + d_0 - i - l$ with $3 \nmid (e - b)$; perturbing $U$ by $I T^e$ varies the coefficient of $W(B, U)$ at degree $i + b + e - 1$ by the nonzero multiplier $(e - b) \in k^\times$, so this first free coefficient is nonzero with probability $1 - 1/q$, while any skipped slot between it and the fixed region has degree minus $2b$ congruent to $2 \pmod 3$ and hence vanishes identically in $\ker\mathcal{C}(\,\cdot\,/B^2)$. If instead the fixed top coefficients already contain a nonzero entry, pick any $K = W(B, U)$ in that nonempty class; since $K/B^2 = (U/B)'$ has $\mathcal{C}(K/B^2) = 0$, the leading exponent $\deg K - 2b$ in its Laurent expansion at $\infty$ automatically satisfies $\deg K - 2b \not\equiv 2 \pmod 3$. In either case, conditioning on the nonzero leading coefficient and dividing by it preserves $\mathcal{C}(K/B^2) = 0$ by semilinearity and produces a monic class of degree $2b + d$ with $d_0 - l - 3 \le d \le d_0 - 1$, $d \not\equiv 2 \pmod 3$, and at most $l$ prescribed top coefficients below the new leading term. Applying Lemma~\ref{lem:char3-smooth} gives the stated lower bound.
+\end{proof}
+
+\subsection{Cubic direction projections, extension rank test, and \texorpdfstring{$L^1$}{L1} deweighting}
+\label{subsec:char3-proj}
+
+Choose $D,R_1,\dots,R_d$ independently and uniformly among monic irreducibles of the respective degrees $s,r_1,\dots,r_d$. Suppose that $d = O(1)$, $m = O(n)$, $s, m - S, r_i \gg n$, and $2r_i \le s$, where
+\[
+  R = \prod_{i=1}^d R_i, \quad a = \sum_{i=1}^d r_i, \quad S = s + 2a, \quad c = \lceil (m - S)/3 \rceil.
+\]
+For $\xi \in \operatorname{Hom}_k(V_m, k)$ define the $k$-linear map $T_\xi : V_{S+1} \to k^c$ and its subadditive rank
+\[
+  T_\xi(Y) := \bigl(\xi(Y T^{3j})\bigr)_{0 \le j < c}, \qquad t(\xi) := \operatorname{rank}_k(T_\xi|_{V_S}).
+\]
+By \eqref{eq:char3-orthog}, $\chi_\xi|_{D R^2 V_c^3} \equiv 1 \iff \xi|_{D R^2 V_c^3} = 0 \iff T_\xi(D R^2) = 0$.
+
+\begin{lemma}[Direction decay and inverse-Frobenius rank test]
+\label{lem:char3-dir}
+\leavevmode
+\begin{enumerate}
+\item There exists $\eta > 0$ depending only on the linear degree margins and~$d$ such that
+\[
+  \Pr_{D, R}\{T_\xi(D R^2) = 0\} \ll_q q^{-\eta t(\xi)}
+\]
+for every $\xi \in \operatorname{Hom}_k(V_m, k)$.
+\item \emph{(Extension rank test.)} If $0 \ne \xi \in \operatorname{Hom}_k(V_m, k)$ factors through reduction modulo $L \in A$ with $\deg L \le S$ and every prime factor of~$L$ has degree $> r$, where $r < c$, then $t(\xi) > r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) First, a uniform monic irreducible $D \in \mathcal{P}_s$ lies in a $k$-affine subspace of $\mathcal{M}_s$ of codimension $l$ with probability $O_q((1+l)^2 q^{-l})$: for $l \ge s/8$ count trivially, and otherwise set $H = \lfloor s/(1+l) \rfloor$, exclude at most $l$ primes so that the affine subspace surjects modulo every squarefree $L$ of degree $\le H$ avoiding those primes (iterating $l+1$ failures would yield $l+1$ linearly independent functionals on the difference space by CRT), and apply Bessel's inequality to the orthogonal family $\prod_{\pi \mid L}(1 - |\pi|\mathbf{1}_{\pi \mid D})$ ($\deg L \le H/2$) together with Mertens' estimate. Second, for distinct irreducibles $P, P' \in \mathcal{P}_u$ with $b \ge j u$, we have $P^j V_b + (P')^j V_b = V_{b + ju}$, so at most one $P \in \mathcal{P}_u$ drops the rank of a linear map by more than half. Inducting over $R_1, \dots, R_d$ with $j = 2$ (using $s \ge 2r_i$) gives $\operatorname{rank}_k(T_\xi|_{R^2 V_s}) \ge 2^{-d} t(\xi)$ outside probability $q^{-\Omega(n)}$; applying the affine-subspace prime bound to~$D$ yields~(1).
+
+(2) Suppose for contradiction that $t(\xi) \le r < c$. Then the first $r+1$ columns of $T_\xi|_{V_S}$ satisfy a nontrivial $k$-linear relation $\sum_{j=0}^r a_j \xi(Y T^{3j}) = 0$ for all $Y \in V_S$. Setting $U := \sum_{j=0}^r \iota(a_j) T^j \in V_{r+1} \setminus \{0\}$, we obtain $U^3 = \sum_{j=0}^r a_j T^{3j}$, hence $\xi(U^3 V_S) = 0$. Since $\deg U \le r$ and every prime factor of~$L$ has degree $> r$, $(U, L) = 1$. Because $\deg L \le S$, $U^3 V_S$ surjects onto $A/(L)$, contradicting $\xi \ne 0$.
+\end{proof}
+
+Now consider either the unweighted average $g = G = \mathbb{E}_{D, R} f$, or the weighted average where we draw additional independent uniform monic irreducibles $Q_i$ ($Q = \prod Q_i$, $\ell_i = \deg Q_i \gg n$, $\ell = \sum \ell_i$, $a - 3\ell \gg n$, $6\ell_i \le S - 6\ell$), set $C = C_0 + \lambda E x$ with $\lambda \in k^\times$, $E \ne 0$, and for squarefree $DRQ$ with $(E, Q) = 1$ define
+\[
+  w := q^{2\ell}\mathbf{1}_{\{Q^3 \mid W(ED, CR)\}}, \qquad
+  g := \mathbb{E}_{D, R, Q} w f, \qquad
+  G := \mathbb{E}_{D, R, Q} w f \mathbf{1}_{(C, Q) = 1},
+\]
+setting $w = 0$ on disqualified tuples. Here each $f$ satisfies $|f(x)| \le 1$ on $V_m$ and is translation-invariant along $D R^2 V_c^3$. Replacing $E$ by $-\lambda E$ scales $W(ED, CR)$ by $-\lambda \in k^\times$ and reduces to $C = C_0 - Ex$.
+
+\begin{proposition}[Spectral decay and $L^1$ coarse deweighting in {$\mathbb{F}_{3^f}[T]$}]
+\label{prop:char3-proj}
+In both the unweighted and weighted settings above:
+\begin{enumerate}
+\item There exists $\epsilon > 0$ (depending on the linear degree margins) such that
+\[
+  \|g - G\|_1 \ll q^{-\epsilon n}, \qquad
+  \sum_{t(\xi) \ge r} |\widehat{G}(\xi)|^2 \ll q^{-\epsilon r} \qquad (r \ge 0).
+\]
+\item For integer $j \ge 1$, set $I_j := (\operatorname{lcm}_{L \text{ monic},\, \deg L \le j} L)^3$ (of degree $i_j = 3\sum_{a=1}^j q^a$), $h_j := 3(j+1)$, and let $g^{[j]}$ be the conditional expectation of~$g$ given $x \bmod I_j$ and the top $h_j$ coefficients of~$x$. Assume $S - i_j \ge 3$. Let $\mathcal{R}$ be the event that $x$ avoids $\nu_\pi \le 3$ residue classes ($\nu_\pi < |\pi|$) for each prime $\deg\pi \le y = \lfloor \kappa n \rfloor$, with $V := \prod_{\deg\pi \le y}(1 - \nu_\pi/|\pi|)$. Then for $\kappa$ sufficiently small,
+\[
+  \mathbb{E}_{x \in V_m} \mathbf{1}_{\mathcal{R}} |g - g^{[j]}|
+  \ll_q V (1 + j)^3 q^{-\epsilon' j} + q^{-\epsilon' n}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the unweighted case, translation invariance and Lemma~\ref{lem:char3-dir}(1) give $|\widehat{g}(\xi)|^2 \ll q^{-\eta t(\xi)}\mathbb{E}|\widehat{f}(\xi)|^2$, and Parseval yields~(1). In the weighted case, for each $\pi \mid Q$ let $A_\pi = A/(\pi^3)$ and $k_\pi = A_\pi^3$; then $k_\pi \xrightarrow{\sim} A/(\pi)$ is the kernel of differentiation modulo $\pi^3$, and $A_\pi$ is a $3$-dimensional $k_\pi$-vector space with basis $\{1, T, T^2\}$. Setting $k_Q = \prod_{\pi \mid Q} k_\pi$, the identity $W(ED, CR)/(ED)^2 = ((C_0/E - x)R/D)'$ gives
+\[
+  Q^3 \mid W(ED, CR) \iff C_0/E - x \bmod Q^3 \in (D/R) k_Q.
+\]
+Hence $w$ is the probability density of an affine subspace of codimension $2\ell$ whose difference space contains $DR^2 V_c^3$. Choosing $2 b_0 n < \min(c, \min_i \ell_i)$, distinct characters with $t(\xi) < b_0 n$ are orthogonal on this subspace by Lemma~\ref{lem:char3-dir}(2) (their ratio cannot factor modulo $Q^3$), so conditional Bessel yields $\sum_{t(\xi) < b_0 n} |\widehat{w f}(\xi)|^2 \le 1$, giving the low-rank bound $\sum_{r \le t(\xi) < b_0 n} |\widehat{g}(\xi)|^2 \ll q^{-\eta r}$. Because each local line surjects bijectively onto $A/(\pi)$, $\|g - G\|_1 \le \sum_i q^{-\ell_i}$, and the same low-rank bound transfers to~$G$.
+
+For high ranks $t(\xi) \ge b_0 n$, set $b = a - 3\ell$, $S_0 = s + 2b - 1$, and $t_Q(\xi) := \operatorname{rank}_k(V_{S_0} \ni Y \mapsto T_\xi(Q^6 Y))$, which is invariant under adding frequencies factoring modulo $Q^3$. Applying the rank-halving argument of Lemma~\ref{lem:char3-dir}(1) sequentially to $Q_i^6$ (using $6\ell_i \le S - 6\ell$) gives $b_1 > 0$ with $\Pr_Q\{t_Q(\xi) < b_1 n\} \ll q^{-\Omega(n)}$. Moreover, for any $L : V_{s+2b-1} \to k^c$ of rank $\ge b_1 n$, independent uniform $D \in V_{s+1}$ and $p_1, p_2 \in V_b$ satisfy $\Pr\{L(D p_1 p_2) = 0\} \ll q^{-\Omega(n)}$ by successively conditioning on the variables in increasing degree order using $\operatorname{codim}(U V_r + U' V_r) = h - 1 - \max(\deg U, \deg U') + \deg(U, U')$.
+
+Fixing a qualified $Q$, let $\tau$ range over the $q^{2\ell}$ products of unit-generated $k_\pi$-lines, and put $H_\tau = \{x : C_0/E - x \bmod Q^3 \in \tau\}$, $\nu_\tau(D, R) = q^{2\ell} \Pr(D, R)\mathbf{1}_{(D/R)k_Q = \tau}$. Writing $R = R_* + Q^3 p$ ($p \in V_b$) on each of the at most $q^\ell$ allowed classes of $R \bmod Q^3$ for a given $D$, and differencing $A(p) = T_\xi(D(R_* + Q^3 p)^2)$ over $z \in k^c$ via trace orthogonality \eqref{eq:char3-orthog} and $2 \in k^\times$, we obtain
+\[
+  \Pr_p\{A(p) = 0\}^2
+  \le \mathbb{E}_z \bigl|\mathbb{E}_p \psi(z \cdot A(p))\bigr|^2
+  \le \Pr_{h, p' \in V_b}\{T_\xi(D Q^6 h p') = 0\}.
+\]
+Apply the product zero-probability bound to $L(Y)=T_\xi(Q^6Y)$.
+Whenever $t_Q(\xi)\ge b_1 n$ this gives
+\[
+ \sum_{D,R}\nu_\tau(D,R)\mathbf{1}_{T_\xi(DR^2)=0}\ll q^{-\Omega(n)} .
+\]
+Projecting $B_\tau=\sum\nu_\tau f|_{H_\tau}$ onto $t_Q\ge b_1n$ gives
+$\|P_{Q,\tau}B_\tau\|_{2,H_\tau}^2\ll q^{-\Omega(n)}$
+by Cauchy--Schwarz and Parseval. On the unit set with indicator
+$I_Q=\mathbf{1}_{(C,Q)=1}$ each point lies on a unique line $H_\tau$.
+Multiplication by $I_Q$ shifts frequencies only modulo $Q$, preserving
+$t_Q$. Thus $G_Q=\sum_\tau I_Q\widetilde{B_\tau}$ satisfies
+\[
+ \|P_QG_Q\|_2^2=q^{-2\ell}\sum_\tau
+       \|I_QP_{Q,\tau}B_\tau\|_{2,H_\tau}^2\ll q^{-\Omega(n)},
+ \qquad \|G_Q\|_2^2\ll_q n^{O(1)} .
+\]
+Averaging $G = \mathbb{E}_Q G_Q$ and taking the pointwise supremum over $t(\xi) \ge b_0 n$ yields
+\[
+  \sum_{t(\xi) \ge b_0 n} |\widehat{G}(\xi)|^2
+  \le 2\mathbb{E}_Q \|P_Q G_Q\|_2^2
+    + 2\sup_{t(\xi) \ge b_0 n} \Pr_Q(t_Q(\xi) < b_1 n)\,\mathbb{E}_Q \|G_Q\|_2^2
+  \ll q^{-\Omega(n)},
+\]
+completing~(1).
+
+For~(2), if $t(\xi) \le j$, then for each $0 \le l < c - j$ a $k$-linear relation among columns $l, \dots, l+j$ of $T_\xi|_{V_S}$ yields via inverse Frobenius a nonzero $U \in V_{j+1}$ with $U^3 \mid I_j$ and $\xi(T^{3l} I_j V_{S - i_j}) = 0$. Since $S - i_j \ge 3$ and $S + 3c \ge m$, these shifts span $I_j V_{m - i_j - h_j}$, so $G^{[j]}$ preserves all frequencies with $t(\xi) \le j$. Write $G - G^{[j]} = \sum_{r = j, 2j, \dots} F_r$ with $\operatorname{supp}\widehat{F}_r \subseteq \{r < t(\xi) \le 2r\}$. For $4r < y$, apply a block upper-bound sieve $W_{> 4r}$ supported only on primes in $(4r, y]$; by Lemma~\ref{lem:char3-dir}(2), every nonzero frequency of $W_{> 4r}$ has rank $> 4r$, which is orthogonal to $|F_r|^2$ (whose spectral rank is $\le 4r$). Hence
+\[
+  \mathbb{E}\mathbf{1}_{\mathcal{R}} |F_r|^2
+  \le \mathbb{E} W_{> 4r} |F_r|^2
+  = (\mathbb{E} W_{> 4r})\|F_r\|_2^2
+  \ll_q (1 + r)^3 V q^{-\epsilon r}.
+\]
+Applying Cauchy--Schwarz with $\Pr(\mathcal{R}) \ll V$, summing over~$r$, and restoring $g - G$ in $L^1$ (which cannot be done in $L^2$, since the example $m = 18L, s = 8L, a = 4L, \ell = L, f = 1$ has $\|g - G\|_1 = q^{-L}$ but $\|g - G\|_2^2 \ge L$) yields~(2).
+\end{proof}
+
+\subsection{Single-row estimates for arbitrary unit slopes}
+\label{subsec:char3-single}
+
+Let $\lambda \in k^\times$, $0 \ne h \in (1 - \lambda)T^n + V_n$, $0 \le u \le v \le n/2$, $m = n - u - v$, and $\Delta = v - u$. Let $\mathcal{B} \subset \mathcal{M}_v \times \mathcal{M}_u$ be a family of $y$-rough squarefree pairs $(E, J)$ with $(E, J) = (EJ, h) = 1$, and put $N_{\mathcal{B}} = q^{-u-v}\#\mathcal{B}$ and $V_y(h) = \prod_{\deg\pi \le y}(1 - (2 - \mathbf{1}_{\pi \mid h})|\pi|^{-1})$. Fixing $(E, J) \in \mathcal{B}$ and choosing $A_0 \in \mathcal{M}_{n-v}$ with $\lambda E A_0 + h \equiv 0 \pmod J$ (arbitrary $A_0$ when $J = 1$), the row solutions are parametrized bijectively by $x \in V_m$ via
+\[
+  A = A_0 + J x, \qquad C^+ = C_0^+ + \lambda E x, \qquad C_0^+ = (\lambda E A_0 + h)/J \in \mathcal{M}_{n-u}.
+\]
+Let $\mathcal{R}$ denote the event that $A C^+$ is $y$-rough. We first record the Pellet sign-separation lemma over $k = \mathbb{F}_{3^f}$.
+
+\begin{lemma}[Pellet two-sign separation in {$\mathbb{F}_{3^f}[T]$}]
+\label{lem:char3-pellet}
+For $\nu \in \{1, 2\}$, let $C_\nu(z) = C_\nu + \lambda_\nu F_\nu z^3$ with $\lambda_\nu \in k^\times$, $(C_\nu, F_\nu) = 1$, and $W(F_\nu, C_\nu) = R_\nu K_\nu$ where $\operatorname{rad} R_\nu \mid F_\nu$ and $(F_\nu, K_\nu) = 1$. Assume $R_\nu K_\nu \ne 0$ has degree $O(n)$, $K_\nu$ is $\theta n$-smooth, and on $z = z_0 + L w$ ($w \in V_l$) each $C_\nu(z)$ has fixed positive degree and fixed nonzero leading coefficient. Then
+\[
+  \mu(C_\nu(z)) = \epsilon_\nu \prod_{\pi^e \parallel K_\nu} \chi_\pi(z - \beta_{\nu,\pi})^e,
+  \qquad \beta_{\nu,\pi}^3 \equiv -\frac{C_\nu}{\lambda_\nu F_\nu} \pmod{\pi},
+\]
+where $\chi_\pi$ is the quadratic character of $K_\pi = A/(\pi)$ (with $\chi_\pi(0) = 0$ and $0^e = 0$ for all $e \ge 1$) and $\epsilon_\nu \in \{\pm 1\}$ is independent of~$z$. Moreover, if there exists a prime $\pi_* \parallel K_1$ with $\pi_* \nmid L K_2$, $\deg\pi_* > \sqrt{n}$, and $l > 3\theta n$, then for every additive character $\psi_0$ of $V_l$,
+\[
+  \mathbb{E}_{w \in V_l} \mu(C_1(z_0 + Lw))\mu(C_2(z_0 + Lw))\psi_0(w) \ll q^{-\Omega_\theta(\sqrt{n})}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $W(F_\nu, C_\nu(z)) = R_\nu K_\nu$ is independent of~$z$, normalizing $C_\nu(z)$ to be monic and taking the resultant against $W(F_\nu, C_\nu(z))$ expresses $\operatorname{disc}(C_\nu(z))$ as a nonzero constant (independent of~$z$) times $\prod_{\pi^e \parallel K_\nu} N_{K_\pi/k}(C_\nu(z) \bmod \pi)^e$. Pellet's formula~\cite{Pellet1878} $\mu(P) = (-1)^{\deg P}\chi_q(\operatorname{disc}(P))$ holds uniformly for every odd prime power~$q$ regardless of $q \bmod 4$; using $\chi_q \circ N_{K_\pi/k} = \chi_\pi$ and $\chi_\pi(t^3) = \chi_\pi(t)$ yields the displayed factorization (retaining value~$0$ at $z \equiv \beta_{\nu,\pi} \pmod\pi$ even when $e$ is even, matching $\pi^2 \mid C_\nu(z) \implies \mu(C_\nu(z)) = 0$).
+
+For the twisted average, group the primes dividing $K_1 K_2 / \pi_*$ into $O_\theta(1)$ blocks of period~$M$ with $\deg M \le 2\theta n$. Repeatedly apply Cauchy--Schwarz and differencing along cosets of $M V_{l - \deg M}$ for each block, and difference once on all of $V_l$ to remove $\psi_0$. Because $\deg M + \deg\pi_* \le 3\theta n < l$, the original variable and every differencing variable project independently and uniformly to $K_{\pi_*}$. Non-collision of subset sums holds outside probability $O(|\pi_*|^{-1})$, and Weil's bound~\cite{Weil1948} for quadratic character sums over $K_{\pi_*}$ followed by taking $O_\theta(1)$ square roots gives $O(q^{-\Omega_\theta(\sqrt{n})})$.
+\end{proof}
+
+\begin{hypothesis}[Unified single-row estimate for all $q = 3^f$ and $\lambda \in \mathbb{F}_q^\times$]
+\label{prop:char3-single}
+Fix $\delta > 0$ and $B_0 > 0$. Assume $\Delta \ge \sqrt{n}$ and $3\Delta \le 2m - \delta n$ (equivalently $5v - u \le (2 - \delta)n$; this includes $u = 0, J = 1$, and excludes double-empty and $0 \le \Delta < \sqrt{n}$). For any function $|b_1(A, J)| \le 1$ depending only on $(A, J)$ (and global parameters, but not on~$E$), for sufficiently small fixed $\kappa > 0$ and $n$ sufficiently large,
+\begin{equation}
+\label{eq:char3-single}
+  q^{-u-v}\sum_{(E, J) \in \mathcal{B}} \max_{\xi}
+  \bigl|\mathbb{E}_{x \in V_m} \mathbf{1}_{\mathcal{R}} b_1(A, J)\mu(C^+)\xi(x)\bigr|
+  \ll_{q,\delta,B_0} \kappa^{B_0} N_{\mathcal{B}} V_y(h) + q^{-\Omega_{q,\delta,B_0,\kappa}(n^{1/10})}.
+\end{equation}
+\end{hypothesis}
+
+\subsubsection*{Outline of the proposed estimate}
+We split into the \emph{ordinary regime} $\Delta \le 49m/100$ (where $m - 2\Delta \ge \gamma n$, $\gamma = \delta/100$, setting $C = C^+$, $H = h$) and the \emph{sparse regime} $\Delta > 49m/100$ (setting $F = -h/\lambda$, $C = -C^+/\lambda$, $H = F$, so $EA + JC = F$ and $[T^{n-u}]C = -1/\lambda \in k^\times$, $\mu(C) = \mu(C^+)$). Choose independent monic irreducibles $D$ of degree~$s$, and products $R, Q$ of boundedly many primes of linear degrees summing to $a, \ell$ with $2\deg R_i \le s$, $\deg Q_i \le \theta n$, where:
+\begin{itemize}
+\item ordinary: $s = \lfloor \gamma n/4 \rfloor$, $a = \Delta + \lfloor \gamma n/12 \rfloor$, $\ell = 0$ ($Q = 1$);
+\item sparse: $d = (2m - 3\Delta)/30 \in [\delta n/30, 53m/3000]$, $s = d$, $a = m/2 - d$, $\ell = \Delta - m/2 + 2d$ (up to $O(1)$ rounding), giving $a - 3\ell = 23d$, $S - 6\ell = 47d$, $\Delta - 2\ell = m/3 + 6d$.
+\end{itemize}
+Set $S = s + 2a$, $c = \lceil (m - S)/3 \rceil$, $M = m + a$, $M' = M - 3\ell$, $B = ED$, $K = W(B, CR)$, $D_* = DR^2$, $w_Q = q^{2\ell}\mathbf{1}_{Q^3 \mid K}$, and $K_1 = K/Q^3$ when $Q^3 \mid K$. Requiring $DRQ$ squarefree and coprime to $EJh$ loses $q^{-\Omega(n)}$ probability. Under $x \mapsto x + D_* z^3$ ($z \in V_c$), $CR$ changes by a scalar multiple of $B(Rz)^3$, so $K$ is invariant, and $W(ED_*, C_z) = RK$ (using $2 = -1$ in characteristic~$3$). Define $g_{DRQ}$ to be $w_Q$ times the indicator that $K \ne 0$, $(K, EDR) = 1$, and $K_1$ is $\theta n$-smooth, and let $g = \mathbb{E}_{D, R, Q} g_{DRQ}$.
+
+\emph{Step~1: Exact pushforward and multiplicative mixing.}
+For any monic $I$ coprime to $RQ$ of degree~$i$ with $3i + h_0 < m - S$ and any class $\mathcal{C} = x_0 + I V_{m-i-h_0}$, setting $U_0 = C(x_0)R$, we claim that for every test function $\Phi$,
+\begin{equation}
+\label{eq:char3-push}
+  \mathbb{E}_{x \in \mathcal{C}} w_Q \Phi(K_1) = \mathbb{E}_L \Phi(W(B, L)),
+\end{equation}
+where $L$ is uniform subject to $L \equiv U_0/Q^3 \pmod{EI}$ and $\deg(L - U_0/Q^3) < v + M' - h_0$. Indeed, $U = CR$ is uniform on the $R$-multiples in $U_0 + EI V_{M-i-h_0}$; shifting $U \mapsto U + B I^3 Z^3$ ($Z \in V_a$) preserves the class, $W(B, U)$, and $w_Q$, and because cubing bijects $A/(R)$ each orbit contains a unique $R$-multiple. Similarly, $Q^3 \mid W(B, U)$ holds iff $U/B \bmod Q^3$ is a cube, which yields a unique $Z_1 \in V_\ell$ with $U = B I^3 Z_1^3 + Q^3 L$ and class ratio $q^{-2\ell}$, giving~\eqref{eq:char3-push}.
+
+Taking $I = I_j$ and $h_0 = 3(j+1)$ from Proposition~\ref{prop:char3-proj}(2), temporarily releasing the condition modulo~$E$ in~\eqref{eq:char3-push} gives by Lemma~\ref{lem:char3-wronskian} a density $\overline{f}_\sigma \gg \kappa^2$ of $L$ with $W(B, L) \ne 0$, $\theta n$-smooth, and coprime to~$B$ (which automatically forces $L \bmod E \in G_E := (A/(E))^\times$). Grouping $(R, Q)$ by their data modulo~$I$ and top $h_0$ coefficients, the residue class to recover is $(H/J) R Q^{-3} \bmod E$. Because $E$ is squarefree, $3 \nmid |G_E|$, so for every nonprincipal $\chi$ on $G_E$ the character $\chi^{-3}$ is also nonprincipal; Hayes' bound gives $|\sum \nu(t)\chi(t)| \le q^{-(a+\ell)/2 + o(n)}$. By Parseval on $G_E$ and injectivity of $J \mapsto H/J \bmod E$ (including $J = 1$, where $|G_E| \le q^v = q^\Delta$), the second moment over~$J$ is $\le q^{\Delta - a - \ell + o(n)}$. Since $a + \ell - \Delta \gg n$, Markov's inequality yields $g^{[j]} \gg \kappa^2$ on all classes outside $q^{u+v-\Omega(n)}$ bad rows (excluding $\pi \mid W(B, L)$ for $\pi \mid R$ costs $\sum_{\pi \mid R} |\pi|^{-1}$ before smoothness, without paying $q^{2\ell}$). Applying Proposition~\ref{prop:char3-proj}(2) with $j$ large enough for $B_0$ replaces $\mathbf{1}$ by $g/g^{[j]}$ on good rows with error $\ll \kappa^{B_0 + 3} V_y(h) + q^{-\Omega(n)}$.
+
+\emph{Step~2: Sieve replacement and regularity with $\ge 2T_0/3 - O(1)$ pivots.}
+Replace $\mathbf{1}_{\mathcal{R}}$ by a block upper-bound sieve $W_0$ (moduli $\le c/50$); by~\eqref{eq:char3-push} with $\Phi = 1$, $W_0$ has the same expectation under $w_Q dx$ as under uniform measure, giving $\mathbb{E} w_Q(W_0 - \mathbf{1}_{\mathcal{R}}) \ll \kappa^{B_0+3} V_y(h)$ and $\mathbb{E} w_Q W_0^2 \ll n^{O(1)}$. Set $T_0 = \lfloor n^{1/10} \rfloor$ and restrict $g_{DRQ}$ to $g_{DRQ}^*$ by imposing
+\[
+  \deg K_1 \ge 2v + M' + s - 1 - T_0, \qquad
+  \sum_{\pi^e \parallel K_1} \lfloor e/2 \rfloor \deg\pi \le T_0, \qquad
+  \sum_{\pi \mid K_1,\, \deg\pi \le \sqrt{n}} \deg\pi \le \nu n.
+\]
+By~\eqref{eq:char3-push} with $I = 1, h_0 = 0$, under $w_Q dx$ the polynomial $K_1$ has the distribution of a fixed polynomial plus $E^2 W(D, V)$ with $V$ uniform in $V_{M'}$. Failure of the degree-drop condition forces all coefficients of $K_1$ at positions $\ge 2v + M' + s - 1 - T_0$ (including equality) to vanish. For $V = T^j$ ($M' - T_0 \le j \le M' - 1$), the top coefficient of $E^2 W(D, T^j)$ lies at position $2v + s + j - 1$ with multiplier $j - s \in k$ (nonzero iff $3 \nmid (j - s)$). Among these $T_0$ indices, at least $2T_0/3 - O(1)$ yield distinct nonzero triangular pivots, so degree-drop failure has probability $q^{-\Omega(T_0)}$. For $(L, ED) = 1$ with $\deg(L \operatorname{rad} L) \le M'$, uniform Taylor expansion at each $\pi \mid L$ yields $\Pr_{w_Q}(L \mid K_1) \le \prod_{\pi^e \parallel L} |\pi|^{-e + \lfloor e/3 \rfloor}$, bounding the repeated-factor and small-prime failures by $q^{-\Omega(T_0)}$. Only after discarding these failures (using Cauchy--Schwarz with $\mathbb{E} w_Q W_0^2$) do we Fourier-expand $1/g^{[j]}$, whose $\ell^1$-norm is $O(\kappa^{-2} q^{(i_j + h_j)/2})$ and is absorbed by the stretched-exponential savings below.
+
+\emph{Step~3: Grouping, $t_2$-collision, and Pellet separation.}
+Fix $D, R$ and average over $Q$ first: $\omega(x) := \mathbb{E}_Q g_{DRQ}^*(x)$ satisfies $\mathbb{E}_x \omega \le 1$ and $\omega \le n^{O(1)} q^\ell$ (boundedly many $Q_i$-factorizations per $K \ne 0$). Insert a uniform cubic shift $x \mapsto x + D_* z^3$ ($z \in V_c$) and group by the pre-shift $(A, J)$. Writing $E = E_0 + J t$ ($t \in \mathcal{M}_\Delta$) gives $C = C_{00} + \alpha A t$ and
+\[
+  K(t) = K(0) + B_1 t + \alpha W(JD, AR) t^2 - D R H\, t',
+\]
+where the $t'$-coefficient is $-DRH \ne 0$ (requiring only $H \ne 0$, allowing $h' = 0$). Since $b_1(A + J D_* z^3, J)$ is independent of~$t$, Cauchy--Schwarz in~$z$ reduces~\eqref{eq:char3-single} to $\mathbb{E}_{A, J}(\mathbb{E}_{t_1, t_2} \omega_{t_1} \omega_{t_2} B_{12})^{1/2}$, where $B_{12}$ is the $z$-average of the product of the two shifted sieves, M\"obius values, and additive characters (pulled back via~\eqref{eq:char3-frob-pullback}).
+
+Fixing $t_1$ with $\omega_{t_1} > 0$:
+\begin{itemize}
+\item In the ordinary regime, the simple prime factors of $K(t_1)$ of degree $> \sqrt{n}$ have degree sum $> n$, giving $\pi_* \parallel K(t_1)$ with $\pi_* \nmid D R h$ and $\deg\pi_* > \sqrt{n}$. Shifting $t_2$ by $Y_1^3 + T Y_2^3$ ($Y_i \in V_{\lfloor \Delta/3 \rfloor - 1}$) shows $\Pr_{t_2}(\pi_* \mid K(t_2)) \ll q^{-\Omega(\sqrt{n})}$ (since $B_1$ and $T B_1 - D R h$ cannot both vanish modulo~$\pi_*$ when the quadratic term vanishes).
+\item In the sparse regime, removing repeated factors, small primes, and divisors of $QF$ from $K_1(t_1)$ leaves simple primes of $K(t_1)$ of total degree $> \Delta/2$, yielding a squarefree $L \mid K_1(t_1)$ with $\ell + \epsilon n \le \deg L < \Delta/2 - \epsilon n$. Because $(DRF, L) = 1$, $L \mid K(t_2)$ fixes $t_2' \bmod L$ given $t_2 \bmod L$; since $2\deg L < \Delta$, uniformity of $t_2 \bmod L^2$ gives $\mathbb{E}_{t_2} \omega_{t_2} \mathbf{1}_{L \mid K(t_2)} \le n^{O(1)} q^{\ell - \deg L} \ll q^{-\Omega(n)}$. Thus outside an exceptional set there is $\pi_* \mid L$ with $\pi_* \nmid K(t_2)$.
+\end{itemize}
+For the sieve terms in which the separating prime $\pi_*$ divides the combined modulus $L_0$, use the congruence at $\pi_*$ before applying character cancellation. The requisite absolute mass bound is $n^{O(1)}/|\pi_*|$, which is negligible since $\deg\pi_*>\sqrt n$. This local bound is part of the single-row input. Expanding both copies of $W_0$ restricts $z$ to a residue class modulo $L_0$ ($\deg L_0 \le c/50$), and on non-exceptional pairs with $\pi_* \nmid L_0$, applying Lemma~\ref{lem:char3-pellet} to the full critical polynomials $K(t_1), K(t_2)$ (including all $Q^3$-factors) gives $B_{12} \ll q^{-\Omega(\sqrt{n})}$. Combining with $\mathbb{E}\sqrt{\Omega} \le 1$ and $\mathbb{E}\Omega \le 1$ ($\Omega = \mathbb{E}_t \omega_t$) completes the proof.
+\par\smallskip
+
+\subsection{Unsigned comparison, double-row estimate, and full-slope assembly}
+\label{subsec:char3-assembly}
+
+Let $R_y$ denote the indicator of $y$-rough polynomials ($y = \lfloor \kappa n \rfloor$). For $X \in \mathcal{M}_n$ and $Y = \lambda X + h \in \mathcal{M}_n$, let $\mathcal{P}$ be the pushforward to the pair of factor-degree types of the measure $n^2/(q^n \mathfrak{S}_q(h)) \cdot \mathbf{1}_{R_y(XY)\mu^2(XY) = 1}$, let $\Lambda(\mathbf{e}) = n \prod_{j > y}(j^{e_j} e_j!)^{-1}$ (total degree~$n$) be the comparison measure on types, and set $\mathcal{D} := \mathcal{P} - \Lambda \otimes \Lambda$. Swapping $(X, Y)$ corresponds to $(\lambda, h) \mapsto (\lambda^{-1}, -h/\lambda)$, preserving the leading-coefficient constraint and $\mathfrak{S}_q(h)$.
+
+\begin{hypothesis}[Unsigned comparison, exponential moments, and single-sign factorial tail]
+\label{lem:char3-unsigned}
+Fix $q = 3^f$ and $\xi > 0$.
+\begin{enumerate}
+\item For any bounded type weight on a marked $y$-rough divisor $E \mid X$ of degree $v \le (1/2 - \xi)n$ (including $E = 1$) and any bounded type function on~$Y$, the difference between $\mathcal{P}$ and $\Lambda \otimes \Lambda$ is $o_*(1)$ uniformly in $(\lambda, h)$.
+\item For every $C \ge 1$, $(\mathcal{P} + \Lambda \otimes \Lambda)(C^{\#X + \#Y}) \ll_{q, C} \kappa^{-(C^2 + 2)}$.
+\item If one side has an unmarked remainder of length $l \gg n$ carrying a \emph{single} M\"obius sign~$\mu$, with weight depending only on the marked type, $l$, and the opposite side, then the $\Lambda \otimes \Lambda$ comparison term is $O_L(\kappa^L)$ for every $L > 0$, because $l [z^l]\exp(-\sum_{j > y} z^j/j) = -A_{l-y-1}$ with $A_b = [z^b]\exp(\sum_{j \le y} z^j/j) \le 1/\lfloor b/y \rfloor!$.
+\end{enumerate}
+\end{hypothesis}
+
+\subsubsection*{Outline of the proposed estimate}
+By the prime polynomial theorem and Mertens' estimate, $V_y(h) = (1 + o_\kappa(1))\mathfrak{S}_q(h) e^{-2H_y}$ with $H_y = \sum_{j \le y} 1/j$, and relaxing squarefreeness and coprimality of $XY$ on $y$-rough samples costs $O_q(n^2 q^{-y + o_\kappa(n)})$. Using the dyadic block sieve $W_0$ with even cutoffs $r_i = 2\lceil \kappa^{-1/2} + i \rceil$ (total modulus degree $O(\sqrt{\kappa} n)$), for $A = (Y - h)/(\lambda E)$ (automatically monic since $[T^n](Y - h) = \lambda$), each sieve term imposes $Y \equiv h \pmod{EL}$. Applying the nonprincipal Hayes character prime sum bound~\cite{Hayes1965,Gorodetsky2020} $|\sum_{\pi \in \mathcal{P}_j} \chi(\pi)| \le (1 + \deg M)q^{j/2}/j$ over the $O_\kappa(1)$ prime slots of $Y$ bounds the nonprincipal error by $q^{-\xi n + O(\sqrt{\kappa} n) + o_\kappa(n)}$, while the principal term matches $\Lambda \otimes \Lambda$ to relative error $O_L(\kappa^L)$ by comparing $[z^{n-v}]\exp(\sum_{j>y} z^j/j)$ with $e^{-H_y}$. Parts~(2) and~(3) follow from the Euler-product mass bounds $b_d^{(C)} := \sum_{E \in \mathcal{M}_d,\, R_y(E)\mu^2(E)=1} C^{\omega(E)}/|E| \ll_C \kappa^{-C}/(1+y)$ ($d > 0$) and the induction $b A_b = \sum_{1 \le i \le y} A_{b-i}$.
+\par\smallskip
+
+When weights refer to particular polynomials rather than their
+degree types, $\mathcal P$ in the following estimate means the
+original measure before passage to types.
+\begin{hypothesis}[Shared-cofactor double-row estimate in {$\mathbb{F}_{3^f}[T]$}]
+\label{prop:char3-double}
+Fix $\delta > 0$ and $B_* > 0$. Let $|b_v(A)| \le 1$ (independent of $E, J$) and $|\alpha(E, J)| \le 1$. Uniformly in $(\lambda, h)$,
+\[
+  \limsup_{n \to \infty} \sup_{\lambda, h}
+  \Bigl|\mathcal{P}\Bigl(\mu(Y)
+    \sum_{\substack{E \mid X,\ E\text{ prime},\ J \mid Y \\ v = \deg E \le u = \deg J,\ v + 2u \le (1 - \delta)n}}
+    b_v(X/E)\alpha(E, J)\Bigr)\Bigr|
+  \ll_{q,\delta,B_*} \kappa^{B_*},
+\]
+and the same bound holds with $\mathcal{D}$ in place of $\mathcal{P}$ when the weights depend only on degree types.
+\end{hypothesis}
+
+\subsubsection*{Outline of the proposed estimate}
+Set $\gamma = -\lambda^{-1} \in k^\times$ and $F = \gamma h$, so $EA + JC = F$ with $[T^{n-u}]C = \gamma \ne 0$ (no top-coefficient restriction). Partition $u$ into intervals of length $\le \epsilon n$ ($\epsilon < \delta/100$), fix $v$ and one interval, and apply Cauchy--Schwarz in~$A$ to
+\[
+  S_v := \mathbb{E}_{A \in \mathcal{M}_{n-v}} R_y(A) b_v(A) q^{-v}
+         \sum_E \sum_{J \mid F - EA} \mu(J)\alpha(E, J) R_y(C)\mu(C).
+\]
+Diagonal $E_1 = E_2$ and non-coprime terms $(J_1, J_2) \ne 1$ or $(J_1 J_2, E_1 E_2 F(E_1 - E_2)) \ne 1$ are $O_q(q^{-y})$. On remaining rows, $m = n - v - u_1 - u_2 \ge \delta n$, $A = A_0 + J_1 J_2 x$ ($x \in V_m$), $C_1 = C_{10} - \widehat{B} x$, $C_2 = C_{20} - B x$ with $\widehat{B} = E_1 J_2$, $B = E_2 J_1$, and $\widehat{B} C_2 - B C_1 = F(E_1 - E_2)$. The local three-root survival product $V$ satisfies $(1+y)^{-3} \ll_q V \ll_q \mathfrak{S}_q(h)^2 (1+y)^{-3}\prod_{\pi \mid E_1 - E_2}(1 + C_q/|\pi|)$ (for $q = 3$, zero-survival rows are omitted first). The normalization required for the last product is
+\[
+ q^{-2v}\!\!\!\sum_{\substack{E_1,E_2\in\mathcal P_v\\E_1\ne E_2}}
+ \ \prod_{\pi\mid E_1-E_2}(1+C_q/|\pi|)\ll_q v^{-2}.
+\]
+
+On the thin near-diagonal $|u_1 - u_2| < \sqrt{n}$, since $u_1, u_2 \ge v > y$, the fixed-degree mass bound $b_d^{(1)} \ll \kappa^{-1}/(1+y)$ summed over $O(n^{3/2})$ degree pairs yields a total contribution $O_{q,\kappa}(n^{-1/2})$ (never claiming degree-by-degree cancellation on the diagonal). On the thick regime $\sqrt{n} \le \Delta := u_1 - u_2 \le \epsilon n$, set $\zeta = C_2 \bmod B \equiv F(E_1 - E_2)/(E_1 J_2) \pmod B$ and $\nu_{E_2, J_1}(z) = q^{-v-u_2}\#\{(E_1, J_2) : \zeta = z\}$. Cancelling the unit $F \bmod B$, any collision $(\widetilde{E}, \widetilde{M}) \ne (E, M)$ gives $\widetilde{M} = M + E_2 t$ ($t \in V_{u_2 - v}$) and $J_1 \mid (E - \widetilde{E})M + (E - E_2)\widetilde{E} t$; the right-hand side vanishes only when $(E - E_2)/(EM) = (\widetilde{E} - E_2)/(\widetilde{E}\widetilde{M})$, forcing $(\widetilde{E}, \widetilde{M}) = (E, M)$ by coprimality. Hence
+\begin{equation}
+\label{eq:char3-double-coll}
+  q^{-v-u_1}\sum_{E_2, J_1}\sum_{z \in G_B} \nu_{E_2, J_1}(z)^2 \le q^{-v - u_2 + o(n)}.
+\end{equation}
+
+Take $r = \lfloor \delta n/24 \rfloor$, $s = \lfloor \delta n/8 \rfloor$, $c = \lceil (m - s - 2r)/3 \rceil$, draw independent monic irreducibles $D \in \mathcal{P}_s$, $R \in \mathcal{P}_r$, and set $D_* = DR^2$, $H = BD$, $K = W(H, C_2 R)$, $g_{D, R} = \mathbf{1}_{(DR, B\widehat{B}) = 1,\, K \ne 0,\, K\text{ is }\theta n\text{-smooth}}$, $g = \mathbb{E}_{D, R} g_{D, R}$. Eliminating $R \mid C_2 R$ by $U \mapsto U + H I_j Z^3$ ($Z \in V_r$), applying Lemma~\ref{lem:char3-wronskian} and Hayes' bound on $G_B$, and pairing with~\eqref{eq:char3-double-coll} by Cauchy--Schwarz gives $g^{[j]} \gg_{q,\delta} \kappa^2$ outside $q^{-\Omega(n)}$ row mass (since $r > 2\epsilon n$). Proposition~\ref{prop:char3-proj}(2) (unweighted) replaces $1$ by $g/g^{[j]}$. Keep the original averaging denominator and give weight
+zero to $(DR,C_2)\ne1$ before applying the separation estimate.
+This requires a discarded mass of $q^{-\Omega(n)}$ and ensures
+$(K,BDR)=1$ on the surviving rows. Then apply the sieve $W_0$ and the same three $T_0 = \lfloor n^{1/10} \rfloor$ regularity conditions on~$K$.
+
+Crucially, we now insert $x \mapsto x + D_* z^3$ ($z \in V_c$) and \emph{group by $(C_1, E_1, J_2)$ before zeroing out any $(D, R)$-dependent disqualified tuples}, keeping the original group denominators throughout. Groups of size $< q^{\Delta/2}$ have total relative mass $\le q^{-\Delta/2}$. Applying Cauchy--Schwarz in~$z$ eliminates the common factor $\mu(C_1 - \widehat{B} D_* z^3)$, leaving pairs $(\alpha, \beta)$ in the same group. If $(L_\alpha/L_\beta)' = 0$ where $L_\nu = C_{2,\nu}/B_\nu$, then $B_\beta \mid \operatorname{rad}(B_\alpha C_{2,\alpha})$, allowing only $O_\kappa(1)$ choices of $\beta$ per $\alpha$ (relative mass $O_\kappa(q^{-\Delta/2})$). Otherwise $L_\alpha' L_\beta - L_\beta' L_\alpha \ne 0$ has degree $O(n)$ independent of $D, R$; any common prime $\pi \mid (K_\alpha, K_\beta)$ divides its numerator and determines $D' \bmod \pi$ given $(R, D \bmod \pi)$, costing $q^{-\Omega(\sqrt{n})}$ over the $O(n)$ candidate primes of degree $\in (\sqrt{n}, \theta n]$ with $\pi \nmid C_{2,\alpha}$. Regularity then supplies a simple prime $\pi_* \parallel K_\alpha$ with $\deg\pi_* > \sqrt{n}$ and $\pi_* \nmid K_\beta M$, and Lemma~\ref{lem:char3-pellet} yields $q^{-\Omega_\delta(\sqrt{n})}$. Summing over~$v$ and intervals, multiplying by $n^2/\mathfrak{S}_q(h)$, and applying Hypothesis~\ref{lem:char3-unsigned}(3) to the comparison tail (which carries a single sign $\mu(Y/J)$ on a remainder of degree $\ge n/2$) proves the proposition.
+\par\smallskip
+
+\begin{hypothesis}[Reflection estimates for fixed $q = 3^f$ and arbitrary $\lambda \in \mathbb{F}_q^\times$]
+\label{prop:char3-reflection}
+In part (iv) of Hypothesis~\ref{inp:four}, the required uniform extension
+of the reflection estimate of~\cite{Shen2026F3} is the signed-mark
+estimate with the four strict inequalities, each with a fixed margin,
+\begin{equation}
+\label{eq:char3-refl-ineq}
+  R > 3H, \qquad c > 4H, \qquad 4c - 3R > 6H, \qquad 3R > 2c.
+\end{equation}
+\end{hypothesis}
+
+\subsubsection*{Local phases in the reflection estimate}
+Define $e_M(z)=e_\infty(z/M)$ as in \S\ref{subsec:slope-goldbach}. By~\eqref{eq:char3-orthog}, $e_M$ is a primitive pairing on $A/(M)$ regardless of $3 \mid f$: if $0 \ne a \in V_{\deg M}$, then taking $x = c_0 T^{\deg M - \deg a - 1}$ ($c_0 \in k$) makes $[T^{-1}](ax/M)$ sweep~$k$. In the reflection estimates of~\cite{Shen2026F3}, the following local modifications are needed: (i) partitioning leading coefficients into $q$ classes (instead of~$3$) in both the high-frequency step and the modulus-dependent reciprocal sum, where each class has length $q^{H - u_\nu - 1}$ and the scalar coefficient in each class is bounded in absolute value; (ii) observing that in $X = E A_0$, $Y = JC$, the quotient $E = (JC - h)/(\lambda A_0)$ is automatically monic whenever divisible because $JC$ is monic and $[T^n]h = 1 - \lambda$; (iii) writing the top-coefficient Fourier phase after splitting $C = D C'$, $J = D' J'$ as $e_M(-t T^{j'}) e_M(ht/(T_0 C'))$, where $e_M(-t T^{j'}) = \exp(-2\pi i \operatorname{Tr}_{k/\mathbb{F}_3}([T^{H-1}]t)/3)$ for $H = R - j' > 0$ (and counting full periods directly for $H \le 0$). The Weil bound for Kloosterman sums over irreducible moduli, the local sieve survival factors $(1 - |\pi|^{-1})(1 - 2|\pi|^{-1})$ and $(1 - |\pi|^{-1})^2$, and the four degree inequalities~\eqref{eq:char3-refl-ineq} are unchanged. The uniform bounds for the sums over sieve moduli remain an analytic input.
+\par\smallskip
+
+\subsection{From the four estimates to primes}
+\begin{proof}[Proof of Theorem~\ref{thm:char3-main} from Hypothesis~\ref{inp:four}]
+Assume Hypothesis~\ref{inp:four}. We write the four parts of this input as (i)--(iv).
+All masses in the rest of the proof are normalized by $n$. To see why
+the deletion hypothesis uses two different row estimates, let $t$ be
+the degree of a least factor on one side and $u$ the mass of a mark
+on the other. After writing $X=EA$ with $\deg E=t$, split ties by
+the reciprocal of $1+\#\{\pi\mid A:\deg\pi=t\}$. The coefficient of
+$A$ then depends only on its type and on $t$. The range $t\le un$
+belongs to the shared-cofactor estimate, since $t+2un<n$ with a
+fixed margin. If $t>un$, the inequality $3t-un<n$ gives the
+ordinary single-row range. The near-diagonal contribution is included
+in the integrated hypothesis.
+
+Let $p_1$ denote the indicator of a single-part type (a prime of degree~$n$). On every nonempty squarefree type we have the combinatorial identity
+\[
+  p_1(X) = \sum_{S \subseteq X} (-1)^{\#S}(1 - s),
+\]
+where $s$ is the normalized mass of~$S$ (including $S = X$). The identity follows by summing the constant and the individual part masses with alternating signs. Terms with $s\le9/20$ are unsigned tests. Complementing the remaining terms with $s<1$ to $u = 1 - s \in (0, 11/20)$ yields $Z$ with weight $u$ times the M\"obius sign of the unmarked remainder. The term at $s=1$ has zero coefficient.
+Call the sum with $u\le10/27$ the low range $Z_L$. To compute
+$\D(p_1,Z_L)$, replace $p_1$ on the first endpoint by an identity
+valid on types with all parts at least $d$. The difference is
+supported on the deleted types and has size $O(2^{\#X})$, so (ii)
+permits the replacement. Split the low range $Z_L$ into two pieces:
+\begin{itemize}
+\item $0 < u \le 17/50$: delete least factors $< 61/200$ (using the positive margins $17/200$ and $3/200$). Surviving types have at most $3$ parts and obey $6 p_1 = (1 - \mu)(3 + \sum_{0 < s \le 79/200} \mu(S))$, whose terms vanish by (i) and (iii) after pairing.
+Indeed a surviving three-part type has every part at most
+$1-2(61/200)=39/100$, and no pair has mass at most $79/200$.
+The even type is killed by $1-\mu$. Expanding the product leaves
+unsigned marks and signed marks of mass at most $79/200$, including
+the empty mark on this endpoint.
+\item $17/50 < u \le 10/27$: delete least factors $< 41/162$ (using the positive margins $392/675$ and $1/162$). Surviving types satisfy $3p_1 = T + 1 - \mu$ where $T = \sum_{s \le 1/2}' \mu(S)$ (including the empty set, with half-weight at $s = 1/2$). Complementing $T$ on $(9/20, 1/2]$ places it in $[1/2, 11/20]$ paired with $[17/50, 10/27]$; the four reflection margins in~\eqref{eq:char3-refl-ineq} have exact rectangle minima $1/50$, $1/50$, $9/50$, and $3/100$, so (iv) applies. On the surviving three-part types every part
+is less than $1/2$, and the primed sum equals $-2$. It is $0$ for
+two parts and $1$ for a single part. This proves the asserted identity.
+The remaining low marks use (i) and (iii).
+\end{itemize}
+Thus $\mathcal{D}(p_1, Z_L) = \mathcal{D}(Z_L, p_1) = o_*(1)$, while $\mathcal{D}(Z_L, Z_L) = o_*(1)$ by (iii). Subtracting $Z_L$ from both sides and removing unsigned tests reduces $\mathcal{D}(p_1, p_1)$ to ordered pairs $(v, w)$ in the closed triangle $10/27 \le w \le v \le 11/20$, which we partition along $2 - 5v + w = 1/486$:
+\begin{itemize}
+\item On $2 - 5v + w \ge 1/486$, the exact vertex minima of $(2 - 5v + w,\ 1 - v - w,\ 1/2 - v)$ are $(1/486,\ 1/972,\ 1/1944) > 0$, so (iii) applies.
+\item On $2 - 5v + w \le 1/486$, setting $R_0 = (1-v)n$, $c_0 = (1-w)n$, and $H_0 = (1-v-w)n$, the four normalized reflection margins in~\eqref{eq:char3-refl-ineq} become
+\[
+  2v + 3w - 2, \qquad 4v + 3w - 3, \qquad 9v + 2w - 5, \qquad 1 - 3v + 2w,
+\]
+whose exact vertex minima are $(71/1215,\ 7/1215,\ 1/270,\ 49/540)$, all $\ge 1/270$ (absorbing the $O(\sqrt{\kappa} n)$ sieve degree loss).
+\end{itemize}
+All rational region inclusions and all $1961$ low-range partition identities are verified over $\mathbb{Q}$ by \texttt{verify/check\_regions.py} (independently of~$q$). Hence $\mathcal{D}(p_1, p_1) = o_*(1)$. Since $(\Lambda \otimes \Lambda)(p_1, p_1) = 1$, restoring non-coprime prime pairs adds at most one pair $X = Y = h/(1-\lambda)$ (none if $\lambda = 1$) at cost $O_q(n^2 q^{-n})$, and $\inf_h \mathfrak{S}_q(h) \ge \mathfrak{S}_q(1) > 0$. Letting $n \to \infty$ and then $\kappa \downarrow 0$ yields Theorem~\ref{thm:char3-main}.
+\end{proof}
+
+\section{Squarefree progressions and large field orders}\label{sec:medium-large}
+In the rest of the paper $\lambda=1$ and $p\ge5$. The short and long
+sieve cutoffs have different roles. We give a progression estimate
+first, specify how it enters the comparison, and then separate the
+two ranges of $q$ needed for the proper prime powers above $709$.
+
+\subsection{The progression error}
+For integers $0 \le d \le n$, put $k = n - d$ and define the two-block divisor-M\"obius convolution
+\[
+  \Gamma_d(Y) := \sum_{\substack{J \mid Y \\ \deg J = d}} \mu(Y/J)
+\]
+and the induced $S_n$-representation $\rho_{d, k} := \operatorname{Ind}_{S_d \times S_k}^{S_n}(\mathbf{1}_{S_d} \boxtimes \operatorname{sgn}_{S_k})$. We first derive the exact closed-form Schur--Weyl constants $C_1(\rho_{d, k})$ and $C_2(\rho_{d, k})$ entering Sawin's theorem~\cite[Theorem~1.7]{Sawin2024} for squarefree moduli $g \in \mathcal{M}_m$.
+
+\begin{lemma}[Exact closed-form constants for the $2$-block representation $\Gamma_d$]
+\label{lem:sawin-2block}
+Let $2 \le m \le n$ and $0 \le d \le n$ with $k = n - d$. In the notation of~\cite[Theorem~1.7, Lemmas~2.4, 8.2, and~9.8]{Sawin2024}:
+\begin{enumerate}
+\item\label{it:factorization} The factorization function of $\rho_{d, k}$ satisfies $F_{\rho_{d, k}}(Y) = (-1)^{n - d}\Gamma_d(Y)$.
+\item\label{it:characters} The associated $GL_{m-1}$- and $GL_m$-representations have character generating functions
+\[
+  \sum_{d, k \ge 0} \operatorname{tr}\!\bigl(\operatorname{Diag}(\lambda_1, \dots, \lambda_{m-1}), V_{\rho_{d, k}}\bigr) x^d y^k
+  = \prod_{i=1}^{m-1}\frac{1 + \lambda_i x}{1 - \lambda_i y},
+\]
+\[
+  \sum_{d, k, e \ge 0} \operatorname{tr}\!\bigl(\operatorname{Diag}(\lambda_1, \dots, \lambda_m), V^e_{\rho_{d, k}}\bigr) x^d y^k v^e
+  = \frac{1 + yv}{1 - xv} \prod_{i=1}^{m}\frac{1 + \lambda_i x}{1 - \lambda_i y}.
+\]
+\item If $d \ge m$, then $C_1(\rho_{d, k}) = C_2(\rho_{d, k}) = 0$. If $0 \le d \le m - 1$, then
+\begin{align*}
+  C_2(\rho_{d, k}) &= \binom{m - 1}{d}\binom{n + m - 2}{2m - 3}, \\
+  C_1(\rho_{d, k}) &= \sum_{s = 0}^{\min(d,\, m - 2)} \binom{m - 1 - s}{d - s}\binom{n + m - 2 - s}{2m - 2 - s}.
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $F_{\mathbf{1}_{S_d}}(f_1) = 1$ and $F_{\operatorname{sgn}_{S_k}}(f_2) = (-1)^k \mu(f_2)$ (see~\cite[Lemma~8.2]{Sawin2024}), the convolution lemma~\cite[Lemma~9.8]{Sawin2024} yields parts \ref{it:factorization} and \ref{it:characters} from $V_{\mathbf{1}_{S_d}} = \bigwedge^d \mathbb{C}^{m-1}$, $V_{\operatorname{sgn}_{S_k}} = \operatorname{Sym}^k \mathbb{C}^{m-1}$, $V^e_{\mathbf{1}_{S_d}} = \bigwedge^{d-e}\mathbb{C}^m$, and $V^{e'}_{\operatorname{sgn}_{S_k}} = \operatorname{Sym}^{k-e'}\mathbb{C}^m$ ($e' \in \{0, 1\}$).
+
+For $C_2$, differentiating $(1 + \lambda x)/(1 - \lambda y)$ at $\lambda = 1$ gives $(x + y)/(1 - y)^2$ (the $\lambda xy$ terms cancel identically). Therefore
+\[
+  C_2(\rho_{d, k})
+  = [x^d y^k]\frac{(x + y)^{m-1}}{(1 - y)^{2m - 2}}
+  = \binom{m - 1}{d}[y^{k - (m - 1 - d)}](1 - y)^{-(2m - 2)}
+  = \binom{m - 1}{d}\binom{n + m - 2}{2m - 3}
+\]
+for $0 \le d \le m - 1$, and $0$ for $d \ge m$. For $C_1$, the definition in~\cite[Theorem~1.7]{Sawin2024} gives $C_1(\rho_{d, k}) = T_1 - T_2$, where
+\[
+  T_1 = [x^d y^k]\frac{(x + y)^m}{(1 + x)(1 - y)^{2m - 1}}, \qquad
+  T_2 = [x^d y^k]\frac{(x + y)x^{m-1}}{(1 + x)(1 - y)^m}.
+\]
+Using $(x + y) - x(1 - y) = y(1 + x)$, the factor $(1 + x)$ cancels identically:
+\[
+  T_1 - T_2
+  = [x^d y^k]\sum_{r=0}^{m-2} \frac{y(x + y)^{r+1} x^{m - 2 - r}}{(1 - y)^{m + 1 + r}}.
+\]
+The $x$-degree on the right is at most $m - 1$, so $C_1 = 0$ for $d \ge m$. Setting $s = m - 2 - r$ and expanding $(x + y)^{m - 1 - s}$ gives the stated formula for $0 \le d \le m - 1$. (Setting $d = 0$ recovers~\cite[Lemma~8.2]{Sawin2024}, and summing over $d$ recovers~\cite[Lemma~8.15]{Sawin2024}.)
+\end{proof}
+
+Write $\mathcal{H}(a, b) := a\log a - b\log b - (a - b)\log(a - b)$ for $0 < b < a$ (and $0$ at $b \in \{0, a\}$). From $\binom{a}{b} \le \exp(\mathcal{H}(a, b))$ and $\binom{n+m-2}{2m-3} \le 2m\binom{n+m}{2m}$, Lemma~\ref{lem:sawin-2block} and~\cite[Theorem~1.7, Lemmas~8.2 and~8.15]{Sawin2024} yield non-asymptotic bounds for every squarefree $g \in \mathcal{M}_m$ ($2\le m\le n$), each $0\le d<m$, and every unit class $a \in (\mathbb{F}_q[T]/g)^\times$:
+\begin{equation}\label{eq:sawin-gamma}
+ \begin{split}
+ &\left|\sum_{\substack{Y\in\M_n\\Y\equiv a\bmod g}}\Gamma_d(Y)
+  -\frac{1}{\phi(g)}\sum_{\substack{Y\in\M_n\\(Y,g)=1}}\Gamma_d(Y)\right|\\
+ &\qquad\le 2(d+1+2m\sqrt q)\exp\bigl(\mathcal H(m,d)+
+              \mathcal H(n+m,2m)\bigr)\,q^{(n-m)/2},
+ \end{split}
+\end{equation}
+\begin{equation}\label{eq:sawin-mu}
+ \left|\sum_{\substack{X\in\M_n\\X\equiv a\bmod g}}\mu(X)\right|
+ \le(1+2m\sqrt q)\exp\bigl(\mathcal H(n+m,2m)\bigr)\,q^{(n-m)/2}.
+\end{equation}
+If $d\ge m$, the discrepancy in \eqref{eq:sawin-gamma} vanishes by the preceding lemma. In the range $d<m$, summing~\eqref{eq:sawin-gamma} over $g \in \mathcal{M}_m$ ($m = (1 - v)n$, $d = u n$) and dividing by $q^n$ gives an exponential error $\exp(-n F_{\mathrm{S1}}(u, v; q) + o(n))$, where
+\begin{equation}
+\label{eq:FS1-def}
+  F_{\mathrm{S1}}(u, v; q) := \frac{v}{2}\log q - \mathcal{H}(1 - v, u) - \mathcal{H}(2 - v, v).
+\end{equation}
+
+\begin{lemma}\label{lem:FS1-monotone}
+For $.331\le u\le v\le .52$, $v\ge.37498$, $u+v<1$, $2u+v>1$
+and $q\ge 5$, the function $F_{\mathrm{S1}}$ is increasing in
+each variable. At fixed sum it decreases as $u$ increases up to $v$.
+\end{lemma}
+\begin{proof}
+Writing $F=F_{\mathrm{S1}}$, differentiation gives
+\[
+ F_u=\log\frac{u}{1-u-v},\qquad
+ F_v=\tfrac12\log q+\log\frac{v(2-v)}{4(1-v)(1-u-v)}.
+\]
+The first derivative is positive since $u>1-u-v$. In the second,
+the ratio is greater than $5/8$ throughout the specified range, by
+inserting the lower bounds on $v$ and $u$. Finally
+\[
+ F_u-F_v=-\tfrac12\log q+\log\frac{4u(1-v)}{v(2-v)}
+ \le -\tfrac12\log5+\log(5/3)<0 .
+\]
+\end{proof}
+
+\subsection{Sieve hypotheses and the passage to the progression}
+Put $s_E=\deg E/n$ and choose smooth functions $\psi,\eta$ decreasing
+from one to zero on $[.48,.49]$ and $[c_0,c_1]$ respectively,
+constant outside the indicated intervals. The short choice is
+$(.331,.332)$ and the long choice is $(.37498,.37499)$.
+On squarefree types the identity
+$\sfP(X)=\sum_{E\mid X}\mu(E)(1-s_E)$, with complementary divisors
+on the part carrying $1-\psi(s_E)$, gives
+\[
+ \begin{gathered}
+ \sfP=U+L+H,\qquad U=\sum_{E\mid X}\mu(E)(1-s_E)\psi(s_E),\\
+ L=\Gamma_{t\mapsto t\eta(t)},\qquad
+ H=\Gamma_{t\mapsto t(1-\eta(t))(1-\psi(1-t))}.
+ \end{gathered}
+\]
+Here and below $\Gamma_g=\sum_d g(d/n)\Gamma_d$.
+
+\begin{hypothesis}[Comparison and removal of the sieve]\label{inp:transfer}
+Assume the following estimates in the orientations where they are used.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Pairing an unsigned mark supported below $1/2$ by a fixed
+margin against any of the type functions used here costs $o_*(1)$.
+For the long--short and short--short choices assume also
+$\D(L_X,\sfP),\D(\sfP,L_Y),\D(L_X,L_Y)=o_*(1)$.
+\item A whole-type weight on one side restricted to a factor of mass
+$<d$ paired with a signed mark of mass $u>0$ on the other side
+has discrepancy $o_*(1)$ if $4d<1+u$ and $d+2u<1$ with fixed
+positive margins. This is a hypothesis for the integrated degree
+ranges and type weights used here.
+\item For each pair of smooth cutoffs on the high marks assume the
+transfer formula \eqref{mul:transfer} below, with $J=1$ or
+$J=J_h$ as specified in the relevant estimate. In the coprime
+case $J_h(X)=\one_{(X,h)=1}$.
+The squarefree progression bound is required after expansion of the
+weights, including the treatment of factors shared with $h$.
+\end{enumerate}
+\end{hypothesis}
+
+The first condition implies
+\[
+ \D(\sfP,\sfP)=\D(H_X,H_Y)-\D(L_X,L_Y)+o_*(1).
+\]
+Indeed expand $\D(\sfP-L_X,\sfP-L_Y)$ in both ways. The sign of
+the low--low term matters before it is bounded. For the high marks
+one may use the transfer on each fixed smooth rectangle before
+estimating individual degree pairs.
+
+To see the origin of the exponent, suppose the two masses are
+$u\le v$. Expanding the mark of mass $v$ fixes a squarefree
+complement $M$ of degree $(1-v)n$ and leaves a progression with
+step $M$ on the opposite side. In the coprime case its residue is
+a unit. In the unrestricted calculation write $G=(M,h)$,
+$M=GM'$, $h=Gh'$ and $Y=GY'$. The identity
+\[
+ \Gamma_d(GY')=\sum_{G_1\mid G}\mu(G_1)
+ \sum_{\substack{E\mid Y'\\\rad E\mid G}}
+ \Gamma_{d-\deg(G/G_1)}(Y'/E)
+\]
+follows from the Euler factors at the primes of $G$.
+Since $M$ is squarefree, $M'$ is coprime to $G$ and to $h'$.
+The new progression is $Y'/E\equiv h'E^{-1}\pmod{M'}$.
+For modulus degree $m'$ and remaining divisor degree $d'$ the
+reference term before normalization is
+$O(q^{d'-m'+o(n)})$, by taking coefficients of
+$(1-qz)\prod_{\pi\mid M'}(1-z^{\deg\pi})^{-1}$.
+For $\deg(GE)<\epsilon n$ the change in the exponent tends to zero
+with $\epsilon$. Large common factors and the loss on imposing $J_h$
+require the uniform estimates in Hypothesis~\ref{inp:transfer}(iii).
+In particular one cannot apply a unit-class estimate directly to
+a nonunit residue.
+
+\subsection{Asymmetric cutoffs for orders at least 1087}
+\begin{proposition}\label{prop:large}
+Assume Hypothesis~\ref{inp:transfer} with the long cutoff on $X$
+and the short one on $Y$. For $q\ge1087$, \eqref{eq:ordinary} follows.
+\end{proposition}
+\begin{proof}
+For this paragraph let $v\in[.37498,.52]$ be the mark on $X$ and
+$u\in[.331,.52]$ the mark on $Y$, before any reordering. On the
+rectangle $v\le.48$, $u\le.34355$, write the sign on $X$ as the
+product of the whole-type sign and the sign of the mark. Subtract
+$1$ from the whole-type sign using unsigned comparison. With
+$d=.3128$ we have $4d<1+.331$ and $d+2(.34355)<1$.
+Deletion leaves only odd types with all parts at least $d$.
+A one-part type has no mark in the required range. On a three-part
+type any one part is at most $1-2d=.3744$ and any two parts have mass
+at least $2d>.48$. Types of five or more parts cannot occur.
+
+On the remaining region reorder the two marks, replacing $h$ by $-h$
+if necessary. The new lower corners can be taken to be
+$(.34355,.37498)$ and $(.331,.47)$. At $q=1087$,
+\[
+ F_{\mathrm{S1}}(.34355,.37498;q)>.00282013,\qquad
+ F_{\mathrm{S1}}(.331,.47;q)>.34841538 .
+\]
+Apply Lemma~\ref{lem:FS1-monotone} below the line $u+v=1$.
+At the boundary take the continuous limit, and use exact
+equidistribution for $d\ge m$ above it. The strictly positive margins
+allow a finite smooth subdivision with the same estimates.
+The exponential bound survives summation over $O(n^2)$ pairs of degrees.
+Then \eqref{eq:D-PP-link} gives the assertion.
+\end{proof}
+
+\subsection{The two squares of orders 841 and 961}
+For these fields the characteristic is at least $29$. We record
+the auxiliary geometric estimate required at this point, since it
+differs from the moving-root argument in \S\ref{sec:multiplicity}.
+The method uses the stratification, interpolation and deletion
+estimates for tagged roots in~\cite{Paper17}. We state the resulting
+coefficient bound as an input.
+
+\begin{hypothesis}[Geometric bound with one auxiliary block]\label{inp:block}
+Use the short cutoff on both sides and put $l=1-u-v$,
+$l_0=.2298$, $q_0=827$, $s=(\log q_0)/2$, $b=.924$.
+For $l\ge l_0$ assume that, after separating the exceptional common
+factors, the contributions at each of the degrees in the sieve transfer
+are bounded up to subexponential factors by
+$\exp(C N_0-B\ell)$, with $N_0\le n$ and $\ell\ge l\,n$, for the five
+pairs $(C,B)$ specified below. Assume the total contribution from
+the discarded exceptional set is exponentially small, and that the
+deletion sums preserve the bound whenever $0<B<s-\log3$.
+\end{hypothesis}
+
+For the first two pairs let $z=b l_0/(2(1+l_0-bl_0))$,
+$H_0=33$ and $W=9/7$. The two expressions are
+\[
+\begin{aligned}
+ C_G&=\log(1+2z),& B_G&=b(s+\log z)-C_G,\\
+ C_I&=\log(1+1/H_0)+\tfrac12\log(1+1/(H_0W)),&
+ B_I&=\log(1+1/H_0)+\tfrac12(s-\tfrac12\log H_0-\log W).
+\end{aligned}
+\]
+For the remaining three put $U=.0036$, $V=.054$ and
+\[
+ P_a(U,V)=\frac{aU+V+(a+1)UV}{1-(a-1)U-aUV},\qquad
+ P=P_2(U,V),\quad K_1=P/V,\quad K_2=P_1(U,V)/V.
+\]
+The factors $P_2,P_1$ correspond to bidegrees $(2,1)$ and $(1,1)$
+in the auxiliary equations. For $1/2\le c\le a\le b$ take
+\[
+\begin{aligned}
+ C&=\log K_1+\tfrac12\log(1+U^2/(P^2K_2^4)),\\
+ B&=as+(a+c-1)\log U-(2c-1)\log P
+        -(1-2c)\log K_1-3c\log K_2 .
+\end{aligned}
+\]
+By affinity in $a,c$ it suffices to check the vertices
+$(1/2,1/2)$, $(b,1/2)$ and $(b,b)$. Positivity and the deletion
+inequalities can be checked by rational intervals. In the order
+$G,I$ followed by these vertices, the floors of $10^9(l_0 B-C)$ are
+\[
+ 231728,\qquad 121546958,\qquad 221397526,\qquad 422376,\qquad 65787 .
+\]
+Also $b<28/29$, $q_0z^2>1$, $W^2<H_0$ and $H_0 W^2<q_0$.
+For $l\le l_0$, the worst progression corner is
+$u=v=(1-l_0)/2=.3851$ by Lemma~\ref{lem:FS1-monotone}.
+There $F_{\mathrm{S1}}(u,v;q_0)>.00004796$.
+Consequently Hypotheses~\ref{inp:transfer} and~\ref{inp:block}
+give \eqref{eq:ordinary} for $841$ and $961$. The numerical margins
+test the deduction from the geometric estimate, whose validity for
+the actual sheaves remains a separate issue.
+
+
+\section{Multiplicity estimates in large characteristic}\label{sec:multiplicity}
+
+Here $\lambda=1$, so $Y=X+h$ with $0\ne h\in V_n=\F_q[T]_{<n}$.
+The two estimates below exploit the multiplicity of a moving root of $X$.
+The second also uses the number $R=\deg\rad h$ of distinct geometric roots
+of the shift, with $R=0$ for constant shifts.
+
+\begin{proposition}[Conditional implication]\label{mul:claim}
+Fix $q=p^f$. Assume the sieve and progression estimates specified below
+and the geometric estimates used in the corresponding case.
+For $p\ge389$ the first set of parameters gives
+\begin{equation}\label{mul:target}
+ \lim_{n\to\infty}\ \sup_{0\ne h\in V_n}
+ \left|\frac{n^2N_{n,1}(q;h)}{q^n\Ss_q(h)}-1\right|=0 .
+\end{equation}
+With the additional support, collision and lifting estimates in the
+second case the same implication holds for $p\ge337$. In particular
+this adds the nine orders
+$337$, $347$, $349$, $353$, $359$, $367$, $373$, $379$ and $383$.
+Neither assertion requires $p\nmid n$ or $h'\ne0$.
+\end{proposition}
+
+\subsection{From the prime indicator to two coefficients}
+
+For a monic polynomial $X$ of degree $n$ put
+\[
+ \Gamma_b(X)=\sum_{\substack{C\mid X\\\deg C=b}}\mu(X/C),
+ \qquad \Gamma_w(X)=\sum_{b=0}^n w(b/n)\Gamma_b(X)
+\]
+for a test function $w$. Write $\D_\kappa$ for the difference between
+the observed and independent factorization measures on squarefree
+pairs with all prime degrees greater than $\lfloor\kappa n\rfloor$.
+Use the normalization $n^2/\Ss_q(h)$ for the observed probability
+and the product of the two cycle measures, each of mass
+$n\prod_j(j^{m_j}m_j!)^{-1}$ on a type with $m_j$ parts of size $j$.
+Thus $\D_\kappa(\sfP,\sfP)$ is the signed error inside the absolute
+value in \eqref{mul:target}, where $\sfP$ denotes the one-part indicator.
+Write $o_*(1)$ for a uniform error tending to zero with $n\to\infty$
+first and $\kappa\downarrow0$ second.
+
+Choose smooth cutoffs $\psi,\theta$ decreasing from one to zero on
+$[.48,.49]$ and $[.331,.332]$, respectively, constant outside these
+intervals. On squarefree types, complementing the divisor in the
+$1-\psi$ part of $\sum_{E\mid X}\mu(E)(1-\deg E/n)$ gives
+\[
+ \begin{gathered}
+ \sfP=U+L+W,\quad U=\sum_{E\mid X}\mu(E)(1-s_E)\psi(s_E),
+ \quad s_E=\deg E/n,\\
+ L=\Gamma_{t\mapsto t\theta(t)},\quad
+ W=\Gamma_{t\mapsto t(1-\theta(t))(1-\psi(1-t))}.
+ \end{gathered}
+\]
+We assume the comparison estimate for $U$ paired with these type
+functions, the single low-degree estimates
+$\D_\kappa(L,\sfP),\D_\kappa(\sfP,L)=o_*(1)$, and the deletion estimate
+for a signed mark of mass $v$ paired with types having a factor of
+mass below $d$ on the opposite side, when $4d<1+v$ and $d+2v<1$
+with fixed margins. In $\D_\kappa(L,L)$ the smaller positive mark has
+mass $u\le v\le.332$. Since $3v\le.996$, we can take $d>u$ on each
+of finitely many sufficiently small rectangles. The smaller mark
+then contains a factor below $d$. Thus
+\[
+ \D_\kappa(\sfP,\sfP)=\D_\kappa(W,W)-\D_\kappa(L,L)+o_*(1)
+                   =\D_\kappa(W,W)+o_*(1).
+\]
+The further sieve input for fixed smooth weights supported in
+$[.331,.52]$ is
+\begin{equation}\label{mul:transfer}
+ \D_\kappa(\Gamma_w,\Gamma_{w'})
+ =\frac{n^2}{q^n\Ss_q(h)}\sum_{X\in\M_n}
+ J(X)\Gamma_w(X)\Gamma_{w'}(Y)+O_{q,w,w'}(\kappa)+o_{q,w,w',\kappa}(1),
+\end{equation}
+where either $J=1$ or $J=J_h=\one_{(X,h)=1}$. This requires control
+of the small prime factors in the smooth average and the factorial
+tail of the signed cycle measure.
+
+By exchanging the two sides and replacing $h$ by $-h$ if needed, the
+coefficients to bound are
+\[
+ A_J(u,v)=q^{-n}\sum_{X\in\M_n}J(X)\Gamma_{un}(X)\Gamma_{vn}(Y),
+ \qquad .331\le u\le v\le.52,\qquad un,vn\in\Z.
+\]
+Use $(p_0,q_0,u_0)=(389,389,.4211)$ or $(337,337,.42756)$,
+always with $p\ge p_0$. For $u\ge u_0$ we require the progression
+estimate for $A_{J_h}$. Expanding the second mark gives a squarefree
+modulus of degree $(1-v)n$, coprime to $h$. The input is
+\href{https://arxiv.org/abs/2102.09730}{Sawin's Theorem~1.7}
+for the first mark on unit classes, together with the principal
+character estimate and the divisor bounds needed to remove the
+remaining coprimality condition by inclusion--exclusion. Specifically
+we require exponential cancellation of the principal term and
+negligibility of the large divisors. Summing the progression errors
+over the moduli must give a saving in the exponent arbitrarily close to
+\[
+ \mathcal F_q(u,v)=\tfrac v2\log q-\Ent(1-v,u)-\Ent(2-v,v),
+ \qquad \Ent(b,c)=b\log b-c\log c-(b-c)\log(b-c)
+\]
+for $u+v\le1$, with $0\log0=0$. For a mark of degree at least the
+modulus degree the unit classes have equal sums, by fixing the
+complementary divisor. Small degree perturbations at the boundary
+are absorbed by continuity. The two partial derivatives in the interior
+are $\log(u/(1-u-v))$ and
+$\log(\sqrt q\,v(2-v)/(4(1-v)(1-u-v)))$, both positive here.
+It therefore suffices to check $\mathcal F_{q_0}(u_0,u_0)>0$.
+
+\subsection{The multiplicities and the required geometric estimates}
+
+For $u\le u_0$ take $J=1$, $k=(1-u)n$ and $l=(1-v)n$.
+Let $Z_h$ parametrize both ordered lists of roots of $X,Y$,
+including repetitions. For $\ell\ne p$ let $b_j$ be the multiplicity of
+$\bigwedge^k\mathrm{Perm}_n\boxtimes\bigwedge^l\mathrm{Perm}_n$
+in $H_c^{n+j}(Z_{h,\overline{\F}_q},\overline{\Q}_\ell)$, with
+$\mathrm{Perm}_n$ the permutation representation. Each exterior power
+is induced from the sign character on the marked labels and the
+trivial character on the remaining labels. Two marked labels at the
+same root have zero sign invariants. Frobenius-stable marked sets
+therefore correspond to squarefree divisors, giving the trace
+$(-1)^{k+l}\Gamma_{un}(X)\Gamma_{vn}(Y)$ on the multiplicity space
+of the finite fibre. Affine complete intersection vanishing below
+degree $n$, the trace formula and the weight bound give
+\begin{equation}\label{mul:trace}
+ |A_1(u,v)|\le\sum_{j=0}^n b_j q^{-(n-j)/2}
+            \le\sum_{j=0}^n b_j q_0^{-(n-j)/2}.
+\end{equation}
+Only the weights in this inequality use the field size.
+
+For $0<r<1$, $x,y>0$ write
+\[
+\begin{gathered}
+ s=1+x,\quad t=1+y,\quad \xi=x/s,\quad\eta=y/t,\\
+ F=1+\xi r,\quad G=1+\eta r,\quad A=sF,\quad B=tG,\\
+ D=1-\xi\eta r^2,\qquad
+ \Delta=1-(\xi+\eta+\xi\eta)r^2-2\xi\eta r^3>0,\\
+ C=A/r,\quad H=AB/(rD),\quad T_*=rFG/\Delta .
+\end{gathered}
+\]
+We specify the geometric bounds as hypotheses. For
+$j\le4+\lfloor n/p\rfloor$ we require the generic flag comparison
+and middle-degree specialization bound $b_j\ll n^{O(1)}H^n T_*^j$
+at $(r,x,y)=(1/2,1,1)$. Here $H=40/3$ and $T_*=5/4$.
+The saving in \eqref{mul:trace}, up to $o(1)$ per degree, is at least
+\begin{equation}\label{mul:middle}
+ \tfrac12\log q_0-\log H-p_0^{-1}(\tfrac12\log q_0+\log T_*).
+\end{equation}
+
+For larger $j$ assume that vanishing cycles allow replacement of the
+root positions of $h$ by generic positions of the same multiplicity
+type for computing dimensions. We also require the following bound
+from restriction to the loci where roots of $X$ meet roots of $h$.
+Place the unmarked labels first. Suppose $i=\sum_\beta I_\beta$ initial
+labels lie on shift roots, and the next label is a moving root
+$\alpha$ outside these positions. Write $A_\beta,B_\beta$ for the
+final numbers forced to $\beta$ on the two sides. Set
+\[
+ \begin{aligned}
+ M_\beta&=\max(A_\beta,B_\beta),& L_0&=\sum M_\beta,& m&=n-L_0,\\
+ K_\beta&=\min(A_\beta,B_\beta),& K_0&=\sum K_\beta,& N&=n-K_0 .
+ \end{aligned}
+\]
+After division by $\prod_\beta(T-\beta)^{K_\beta}$ the shift is $h_0$.
+The fixed factors on the two sides are $U_1,U_2$ with respective
+exponents $(A_\beta-B_\beta)_+,(B_\beta-A_\beta)_+$. Write
+$d_1=\deg U_2$, $d_2=\deg U_1$, $z_1=\deg\rad U_2$ and
+$z_2=\deg\rad U_1$.
+
+The restriction estimate must bound $b_j$ by a sum of multiplicities
+in degree $m+j+i$ with one moving root, omitting $j+i>m$.
+The two collision estimates below each require at least one further
+unmarked label. Consequently the initial $i$ labels and $\alpha$
+must all be unmarked. For a shift root of multiplicity $b$, put
+$I=I_\beta$, $Q=x+y+xy$, $P_0=t$ and $P_a=styQ^{a-1}$ for $a\ge1$.
+The required local multiplicity bounds are the coefficients of
+$x^{f_\beta}y^{g_\beta}$ in the following polynomials, counting
+additional marked labels on the two sides.
+\[
+\begin{array}{ccl}
+ \text{condition}&(A_\beta,B_\beta)&\text{polynomial}\\ \hline
+ I=0 &(0,0)&1\\
+ 1\le I\le K\le b &(K,K)&P_{K-I}\\
+ 1\le I\le b,\ w>0 &(b,b+w)& y^wP_{b-I}\\
+ 1\le I<b,\ w>0 &(b+w,b)& x^wP_{b-I}\\
+ I>b &(I,b)&t
+\end{array}
+\]
+In particular, the restriction is by orbits of labels and incurs no
+binomial factor for choosing their names.
+
+After a collision of multiplicity $a$ at $\alpha$, the family has
+equation $U_2 Q_2=U_1(T-\alpha)^a Q_1+h_0$ in degree $N$, with
+ordered residual roots and dimension $m-a+1$. For $k',l'$ remaining
+marked labels we assume the multiplicity in degree $m-a+1+j'$ is at most
+\begin{equation}\label{mul:flag}
+ n^{O(1)}x^{-k'}y^{-l'}H^m C^{-a}T_*^{j'}D^{N-d_0}
+ (A/D)^{d_1}(B/D)^{d_2}(F/D)^{z_1}(G/D)^{z_2}.
+\end{equation}
+Here $d_0$ counts distinct shift roots after lifting to characteristic
+zero. This input requires a bound on a nonnegative difference of
+adjacent flag polynomials, with a single polynomial loss uniform in
+all positions and multiplicities. Bounding an alternating Euler
+characteristic alone would not suffice.
+
+\subsection{The first collision estimate}
+
+Put $B_0=3+\lfloor(m-1)/p\rfloor$ and $c=j+i-B_0$.
+Assume the relative vanishing estimate that bounds each restricted
+multiplicity by the sum in \eqref{mul:flag} with
+\[
+ \begin{gathered}
+ a=1+w,\qquad c\le w\le m-B_0,\qquad j'=B_0,\\
+ k'=k-\sum f_\beta-b',\qquad l'=l-\sum g_\beta,\qquad
+ b'\in\{w-c,w-c+1\}.
+ \end{gathered}
+\]
+Invalid indices give zero. At least $c-1\ge1$ added labels are
+unmarked. Use a squarefree lift and discard $D^{N-d_0}\le1$.
+Since $x/C<1$, summing $x^{b'}C^{-1-w}$ costs $O_x(C^{-c})$.
+For $CT_*>1$ this leaves the common factor
+\begin{equation}\label{mul:common}
+ n^{O(1)}x^{-k}y^{-l}H^n C^{-j}(CT_*)^{n/p_0}
+\end{equation}
+and, at each $\beta$, the local polynomial above multiplied by
+\begin{equation}\label{mul:local}
+ C^{-I}H^{-M_\beta}
+ (A/D)^{(B_\beta-A_\beta)_+}(B/D)^{(A_\beta-B_\beta)_+}
+ (F/D)^{\one_{B_\beta>A_\beta}}(G/D)^{\one_{A_\beta>B_\beta}}.
+\end{equation}
+Set
+\[
+ z=(CH)^{-1},\qquad X_0=\xi rG/D,\qquad
+ Y_0=\eta rF/D,\qquad Z_0=G/(D(C^2-1)).
+\]
+Extending the equal-height sum to all $K\ge I\ge1$ gives
+$zt(1+sy/(H-Q))/(1-z)$. The excesses on the two sides sum to
+multipliers $X_0,Y_0$, since their geometric ratios are $\xi r/F$
+and $\eta r/G$. The tail $I>b$ gives $tz^bZ_0$. Thus for
+$C>1$, $z<1$ and $H>Q$ every root costs at most
+\[
+ S_1=1+\frac{zt}{1-z}\left(1+\frac{sy}{H-Q}\right)(1+X_0+Y_0)
+       +tzZ_0 .
+\]
+For $p_0=389$ take $(r,x,y)=(.546,6.32,.67)$. Then $C^2>q_0$,
+$0<y<1<xy$ and $l\le k$, so $C^{-j}q_0^{j/2}\le1$ and
+$x^{-k}y^{-l}\le(xy)^{-(1-u_0)n}$. Combining \eqref{mul:common}
+with $S_1^R\le S_1^n$ gives the saving
+\begin{equation}\label{mul:first}
+ \tfrac12\log q_0+(1-u_0)\log(xy)-\log(HS_1)-p_0^{-1}\log(CT_*).
+\end{equation}
+
+\subsection{Using the dimension of the shift stratum}
+
+For $p_0=337$ we need three stronger geometric inputs.
+First assume the support of nonzero degree $n+j$ cohomology for
+two standard hooks of indices summing to at least $n$ has dimension
+at most $n-j$ in the shift space. The smallest sum here is
+$k+l-2\ge n$ for large $n$. Generic movement at fixed root multiplicities
+and simultaneous scaling of the variable give a family of dimension
+$R+1$, since $\deg h<n$. Hence
+\begin{equation}\label{mul:support}
+ b_j\ne0\quad\Longrightarrow\quad j\le n-1-R .
+\end{equation}
+
+Second assume the collision estimate retaining all marked labels,
+with a single term in \eqref{mul:flag} given by
+\[
+ e=\left\lfloor\frac{p(j+i-B_0)+1}{p-1}\right\rfloor,\qquad
+ a=1+e,\quad j'=j+i-e,\quad
+ k'=k-\sum f_\beta,\qquad l'=l-\sum g_\beta .
+\]
+This estimate includes vanishing when fewer than $e$ unmarked labels
+remain. The floor formula gives $3\le j'\le(n-j)/(p_0-1)+O(1)$.
+Since $e\ge j+i-B_0$ and $i+1+e\le un$, we have
+$j\le(u_0+1/p_0)n+O(1)<.44n$ for large $n$.
+
+Third assume that \eqref{mul:flag} allows partial splitting of the
+roots of $h_0$ in the lift, keeping the two fixed factors unchanged,
+whenever $d'=\deg h_0$ satisfies
+$d'-d_0\le\min(m+d_1+z_1-a,m+d_2+z_2)$.
+Write $R_0=\deg\rad h_0$ and
+$D_0=K_0-\#\{\beta:K_\beta=\ord_\beta h\}$, where $\ord_\beta h$
+is the root multiplicity. Then
+$N-R_0=n-R-D_0\ge j-D_0$ and $0\le D_0\le L_0$.
+Each root of multiplicity $b$ permits any integer reduction between
+zero and $b-1$ in the number of distinct lifted roots. Taking
+$d'-d_0=\min(d'-R_0,m-a)$ yields
+\[
+ N-d_0=\min(N-R_0,N-d'+m-a)\ge
+ \begin{cases}
+  j-D_0,&L_0+i\le n/10,\\
+  j-(L_0+i),&L_0+i>n/10.
+ \end{cases}
+\]
+Indeed $m-a\ge n-j-L_0-i$ and $n-2j>n/10$.
+Using $C^{-a}T_*^{j'}=C^{-1-j-i}(CT_*)^{j'}$ leaves
+\begin{equation}\label{mul:second}
+ n^{O(1)}x^{-k}y^{-l}H^n(D/C)^j(CT_*)^{(n-j)/(p_0-1)}
+\end{equation}
+times the local products in \eqref{mul:local} with their polynomials,
+and an extra factor $D^{-D_0}$ or $D^{-(L_0+i)}$, respectively.
+
+\subsubsection*{The two local sums}
+Put $\rho=z/D$, $\sigma=Q/(HD)$, with $0<\rho<\sigma<1$.
+In the first range the cost is $1+E_b$, where
+\[
+ E_b=\sum_{1\le I\le K\le b}
+ z^I H^{I-K}P_{K-I}D^{-K+\one_{K=b}}
+ \bigl(1+\one_{K=b}(Y_0+\one_{I<b}X_0)\bigr)+tz^bZ_0D^{1-b}.
+\]
+For $b\ge3$ extend the equal-height sum to infinity and retain the
+factor $D$ at $K=b$ for the excess terms. Using
+$\sum_{I=1}^{b-1}\rho^I\sigma^{b-I-1}
+ \le\rho\sigma^{b-2}/(1-\rho/\sigma)$ gives
+\[
+ E_b\le E_*=\frac{t\rho}{1-\rho}\left(1+\frac{sy}{HD-Q}\right)
+ +tD\left(\rho^3(Y_0+Z_0)+
+ \frac{\rho sy}{HD}\frac{\sigma(Y_0+X_0)}{1-\rho/\sigma}\right).
+\]
+In the second range set $\omega=D^2$, so that
+$D^{-(L_0+i)}\le D^{n/10}\omega^{-(L_0+i)}$.
+Replace $C,H$ in the first two factors of \eqref{mul:local} by
+$\omega C,\omega H$. The resulting geometric sums use
+\[
+ z'=z/\omega^2,\quad X'=\frac{X_0}{\omega-(1-\omega)\xi r},\quad
+ Y'=\frac{Y_0}{\omega-(1-\omega)\eta r},\quad
+ Z'=\frac{G}{D((\omega C)^2-1)}.
+\]
+Only terms with $I<K$ can have an excess on the first side. Extending
+the sums over $I,K$ therefore bounds the cost per root by
+\[
+ S'=1+\frac{z't}{1-z'}
+ \left(1+Y'+\frac{sy}{\omega H-Q}(1+Y'+X')\right)+z'tZ'.
+\]
+
+\subsubsection*{Numerical bounds and conclusion}
+Use exact decimals $(r,x,y,S)=(.631,5.446,.645,1.00412)$.
+Direct substitution gives $0<y<1<xy$, $\Delta>0$, $CT_*>1$,
+$0<\rho<\sigma<1$, $z'<1$, $\omega C>1$, $\omega H>Q$ and
+positive denominators for $X',Y'$. Moreover
+\[
+ 1+\max(E_1,E_2,E_*)<S<S',\qquad D(S')^{10}<S^{10}.
+\]
+Thus both ranges cost at most $S^R$ each, since
+$D^{n/10}(S')^R\le S^R$. With $B_*=(CT_*)^{1/(p_0-1)}$,
+\eqref{mul:support} and \eqref{mul:second} imply
+\[
+ b_j q_0^{-(n-j)/2}\ll n^{O(1)}\mathcal A^n\mathcal B^j,\qquad
+ \mathcal A=\frac{HSB_*}{\sqrt{q_0}(xy)^{1-u_0}},\qquad
+ \mathcal B=\frac{\sqrt{q_0}D}{CSB_*}.
+\]
+The table gives the floors of $10^9$ times the logarithmic savings.
+In the first row $C^2>q_0$ already suffices for the $j$ factor.
+\[
+\begin{array}{crrrr}
+ p_0&\text{middle degrees}&\text{higher degrees, }n&
+ \text{higher degrees, }j&\mathcal F_{q_0}(u_0,u_0)\\ \hline
+ 389&383283603&1162885&\text{---}&815184\\
+ 337&310477014&259010&128623&274127
+\end{array}
+\]
+The estimates near the middle degree use \eqref{mul:middle} in both cases.
+The higher degrees use \eqref{mul:first} or
+$-\log\mathcal A,-\log\mathcal B$, respectively.
+These bounds can be checked with rational arithmetic by scaling each
+logarithm argument by a power of two into $[1,2]$. For an argument
+$w$ in that interval set $v_*=(w-1)/(w+1)$. The first forty terms
+of $2\sum_{a\ge0}v_*^{2a+1}/(2a+1)$ have remainder between zero and
+$2v_*^{81}/(81(1-v_*^2))$. The same rule applies to $\log 2$.
+
+The strict margins give overlapping ranges about $u_0$. A finite
+smooth partition in each coordinate therefore permits one choice of
+$J$ for each entire product of weights in \eqref{mul:transfer}.
+Summation over $O(n^2)$ degree pairs preserves the exponential saving
+on each such block. Since $\Ss_q(h)$ is bounded below uniformly for
+fixed odd $q$, taking $n\to\infty$ and then $\kappa\downarrow0$ gives
+\eqref{mul:target} under the stated hypotheses. The finite checks
+verify the parameter inequalities only. The comparison and cohomology
+estimates remain separate inputs, and the limiting sieve argument
+gives no exponential error for the prime count.
+
+
+\section{The intermediate fields of orders 529 and 625}\label{sec:extensions}
+
+For ordinary translations the desired asymptotic is
+\begin{equation}\label{ext:target}
+ \lim_{n\to\infty}\ \sup_{0\ne h\in V_n}
+ \left|\frac{n^2 N_{n,1}(q;h)}{q^n\Ss_q(h)}-1\right|=0,
+ \qquad V_n=\F_q[T]_{<n}.
+\end{equation}
+The field $q=p^f$ is fixed. In $[389,709)$ the only proper
+odd prime powers are $23^2=529$ and $5^4=625$. Indeed, the possible
+square roots lie strictly between $19$ and $27$, the cubes $7^3$ and
+$11^3$ straddle the interval, and the only fourth power is $5^4$.
+For $f\ge5$ one has $5^f>709$, while $3^5<389<709<3^6$.
+We give the deductions for the two fields separately. Neither requires
+a restriction on $R=\deg\rad h$.
+
+\subsection{Comparison estimates used in both cases}
+
+Let $\M_j$ denote the monic polynomials of degree $j$. Put
+\[
+ \Gamma_b(X)=\sum_{\substack{C\mid X\\ C\in\M_b}}\mu(X/C),
+ \qquad \Gamma_\phi(X)=\sum_{b=0}^n\phi(b/n)\Gamma_b(X),
+ \qquad J_h(X)=\one_{(X,h)=1}.
+\]
+Write $\D_\kappa$ for the normalized difference between the rough
+squarefree pair measure and the product of the two comparison measures.
+Here $o_*(1)$ means that the limsup of the absolute error, uniform in
+$h$, tends to zero as $\kappa\downarrow0$ after $n\to\infty$.
+We specify the comparison inputs to the argument.
+
+\subsubsection*{Truncation and removal of the roughness condition}
+Take smooth cutoffs $\psi,\eta$ falling from one to zero on
+$[.48,.49]$ and $[c_0,c_1]$, respectively. Use
+\[
+ (c_0,c_1)=
+ \begin{cases}
+ (.331,.332)& q=529,\\
+ (.37498,.37499)& q=625.
+ \end{cases}
+\]
+On a squarefree factorization type the one-part indicator satisfies
+$\sfP=U+L+H$, where, writing $s=\deg S/n$,
+\[
+ U(X)=\sum_{S\mid X}\mu(S)(1-s)\psi(s),\qquad
+ L=\Gamma_{t\eta(t)},\qquad H=\Gamma_{t(1-\eta(t))(1-\psi(1-t))}.
+\]
+This follows by taking complementary divisors in the part weighted by
+$1-\psi(s)$ in $\sum_{S\mid X}\mu(S)(1-s)$. We use the unsigned
+comparison for $U$ against all these tests and the low-degree comparisons
+$\D_\kappa(\sfP,L),\D_\kappa(L,\sfP),\D_\kappa(L,L)=o_*(1)$
+at the indicated cutoffs. In particular the longer cutoff requires
+the low-degree comparisons through $.37499$ in characteristic five.
+Expanding both copies of $\sfP-L$ gives
+\[
+ \D_\kappa(\sfP,\sfP)
+ =\D_\kappa(H,H)-\D_\kappa(L,L)+o_*(1)
+ =\D_\kappa(H,H)+o_*(1).
+\]
+The left side is the signed relative error in \eqref{ext:target} up to
+$o_*(1)$. For fixed smooth weights compactly supported in $(0,1)$ the
+transfer estimate required here is
+\begin{equation}\label{ext:transfer}
+ \D_\kappa(\Gamma_\phi,\Gamma_\theta)
+ =\frac{n^2}{q^n\Ss_q(h)}\sum_{X\in\M_n}
+ J_h(X)\Gamma_\phi(X)\Gamma_\theta(X+h)
+ +O_{q,\phi,\theta}(\kappa)+o_{n\to\infty}(1)
+\end{equation}
+at fixed $\kappa$. Thus on a smooth rectangle it suffices to bound
+\begin{equation}\label{ext:fixed}
+ B_h(u,v)=q^{-n}\sum_{X\in\M_n}
+ J_h(X)\Gamma_{un}(X)\Gamma_{vn}(X+h)
+\end{equation}
+by $O(e^{-\epsilon n})$ uniformly for the $O(n^2)$ degree pairs
+there, since $\inf_h\Ss_q(h)>0$. We order $c_0\le u\le v\le .52$
+by exchanging the two polynomials and replacing $h$ by $-h$.
+
+\subsubsection*{Progressions}
+Write $\Ent(a,b)=a\log a-b\log b-(a-b)\log(a-b)$ with $0\log0=0$.
+The squarefree progression estimate used for \eqref{ext:fixed} gives
+exponential decay on regions with a fixed positive margin in
+\begin{equation}\label{ext:F}
+ F_q(u,v)=\tfrac v2\log q-\Ent(1-v,u)-\Ent(2-v,v)>0
+ \qquad (u+v\le1).
+\end{equation}
+Here the modulus is the squarefree cofactor of the mark of degree $vn$.
+We require the estimate with $J_h$ retained, including the unit-class
+mean and the small degree changes from imposing coprimality. Above
+$u+v=1$ the mark reaches the modulus degree and the residue classes
+are equinumerous. At the boundary the input uses continuity of
+\eqref{ext:F} for perturbations from below.
+
+\subsubsection*{Signed comparison near the diagonal}
+For rectangles in $[.19,.42]^2$ separated from the diagonal we use
+the signed row comparison $\D_\kappa(\Gamma_\phi,\Gamma_\theta)=o_*(1)$
+when, with fixed slack,
+\begin{equation}\label{ext:row}
+ v-u<\rho(1-u-v),\qquad
+ \rho=\begin{cases}
+ (p+1)/(p(p-1))&q=529,\\
+ 1/(p-1)&q=625.
+ \end{cases}
+\end{equation}
+The first case requires the widened row estimate. In the factorization
+$JC=EA+h$, $\deg E=vn$, $\deg J=un$, the row estimate must allow
+the common weight $\mu(A)$ with the remaining sign $\mu(C)$.
+For intervals $I,J\subset[.19,.42]$ and degree weights of modulus
+at most one supported there we also use the bound
+$|\D_\kappa(\Gamma_\phi,\Gamma_\theta)|\ll |I||J|+o_*(1)$.
+Indeed, on a grid of mesh $\tau$ the identical and adjacent intervals
+give $O(1/\tau)$ pairs, hence a total $O(\tau)+o_*(1)$.
+All other pairs are separated. This extends the comparison across the
+diagonal on any rectangle satisfying \eqref{ext:row} with slack.
+It gives an estimate for the integrated rough comparison only.
+
+\subsection{The additional geometric input for the quadratic extension}
+
+For $q=529$ put $s=\tfrac12\log q$, $r=.37885$, $y=.73152$ and
+\[
+ \begin{gathered}
+ \beta=\frac{y}{1+y},\qquad A=\frac{1+r}{r},\qquad C=1+\beta r,\\
+ D_0=1-\beta r^2,\qquad
+ T_0=\frac{rC}{1-r-2\beta r^2},\qquad M=\log(\sqrt q\,T_0).
+ \end{gathered}
+\]
+Both denominators are positive and $M>0$. We state the required
+geometric bound explicitly. For $f_i=A_iw+B_i$ with $w\in V_\ell$,
+$\ell\ge2$, take monic $A_i,B_i$ of degrees $d_i,n_i=\ell+d_i$
+respectively. Assume $A_1,A_2,h_*=A_1B_2-A_2B_1$ are pairwise
+coprime and $h_*\ne0$. Put $D=d_1+d_2$, $N=\ell+D$ and
+\[
+ E=D-\deg\rad(A_1A_2),\qquad
+ J=\min\{\ell,4+\lfloor(\ell-1+E)/p\rfloor\}.
+\]
+For $0\le b\le n_2$ we assume the sign and hook trace estimate
+including repeated roots
+\begin{equation}\label{ext:hook}
+\begin{aligned}
+ q^{-\ell}\left|\sum_{w\in V_\ell}\mu(f_1)\Gamma_b(f_2)\right|
+ &\ll_{r,y}(\ell+1)q^{-\ell/2}(1+y)^b(1+1/y)^{n_2-b}\\
+ &\quad{}\cdot A^\ell(1+r)^{2d_1}C^{\ell+2d_2}
+ D_0^{-N-D} e^{JM}.
+\end{aligned}
+\end{equation}
+Only the bound with $\deg h_*<N$ is needed.
+
+\begin{lemma}\label{ext:geometric}
+Assume \eqref{ext:hook}. Then \eqref{ext:fixed} decays exponentially
+on any closed part of the degree triangle where
+\begin{equation}\label{ext:G}
+\begin{aligned}
+ G(u,v)={}&(1-u)(s-\log A-M/p)-(1+u)\log(C/D_0)\\
+ &{}-v\log(1+y)-(1-v)\log(1+1/y)>0.
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand $X=PW$, $\deg P=un$, $\deg W=L_0=(1-u)n$.
+Retain $(P,h)=1$. For small fixed $\epsilon>0$, marks with
+$\deg P-\deg\rad P\ge\epsilon n$ have a square divisor of degree
+at least $\epsilon n$. Their proportion is $O_q(q^{-\epsilon n/2})$
+by summing over its square root. The divisor bound $q^{o(n)}$
+absorbs the remaining weights.
+
+Start with $f_1=W$, $f_2=PW+h$, $b=vn$, and impose $(W,h)=1$
+one prime $\pi\mid h$ at a time. Subtract each prohibited residue
+class, merging coincident classes. For $d=\deg\pi\le\ell$, substitute
+$w=c+\pi w'$ and divide each forced multiple $f_i$ by $\pi$.
+With $a_i$ the indicator of forced divisibility, the new directions
+and determinant are $A_i\pi^{1-a_i}$ and
+$h_*\pi^{1-a_1-a_2}$. Pairwise coprimality persists since simultaneous
+vanishing occurs exactly at a determinant root when both directions
+are units. Continue with
+\[
+ \mu(\pi F)=-\one_{\pi\nmid F}\mu(F),\qquad
+ \Gamma_b(\pi F)=\Gamma_{b-d}(F)-\one_{\pi\nmid F}\Gamma_b(F).
+\]
+Indices outside the degree range give zero. A node has at most four
+branches of smaller length and one branch dropping the current prime.
+Stop when the cumulative length loss $a$ reaches $\epsilon n$,
+or bound a prohibited class with $d>\ell$ as a singleton.
+Since $h$ has $o(n)$ distinct prime factors uniformly, there are at
+most $5^{\epsilon n+o(n)}$ leaves. Each stopped term costs at most
+$q^{-\epsilon n+o(n)}$ in the original normalization.
+
+On every completed leaf with $a<\epsilon n$ one has
+\[
+ \ell=L_0-a,\quad d_1\le a,\quad d_2\le un+a,\quad
+ N\le n,\quad E\le\epsilon n+a,\quad J\le4+(L_0+\epsilon n)/p .
+\]
+Neither $b$ nor $n_2-b$ increases. Multiplying \eqref{ext:hook} by
+$q^{-a}$ therefore bounds this leaf by
+$\exp(-nG(u,v)+O_q(\epsilon n)+o(n))$.
+Choosing $\epsilon$ sufficiently small absorbs the number of leaves
+and averaging over $P$ proves the claim.
+\end{proof}
+
+\subsection{Covering the two degree squares}
+
+\begin{proposition}\label{ext:bridge}
+Under the stated comparison and progression inputs, \eqref{ext:target}
+holds for $625$. With \eqref{ext:hook} it also holds for $529$.
+\end{proposition}
+\begin{proof}
+For $529$ put $u_0=.39901$, $v_0=.40815$ and
+$g(u)=u+(24/530)(1-2u)$. The widened condition
+\eqref{ext:row} is $v<g(u)$. Direct substitution gives
+\begin{align*}
+ g(u_0)-v_0&=83/13250000,& F_{529}(u_0,v_0)&>.00001385,\\
+ G(u_0,v_0)&>.00018895,&
+ -\frac{d}{du}G(u,g(u))&>1.6396 .
+\end{align*}
+Here $G_u<0$ and $G_v=-\log y>0$. On $u\ge u_0$, $v\ge v_0$
+below $u+v=1$, both partial derivatives of $F_q$ are positive since
+\[
+ (F_q)_u=\log\frac{u}{1-v-u},\qquad
+ (F_q)_v=\log\frac{\sqrt q\,v(2-v)}{4(1-v)(1-v-u)} .
+\]
+Thus the progression input handles this upper rectangle, including
+the part above the line. For $u\ge u_0$, $v<v_0$ we have
+$v<g(u_0)\le g(u)$ and $v<.42$, so the signed comparison applies.
+For $u\le u_0$, $v\ge v_0$ use $G(u,v)\ge G(u_0,v_0)$.
+In the remaining rectangle use the signed comparison when $v<g(u)$.
+Otherwise
+\[
+ G(u,v)\ge G(u,g(u))\ge G(u_0,g(u_0))>G(u_0,v_0)>0 .
+\]
+This last subdivision matters because $G(u_0,u_0)<-.00266$.
+
+For $625$ take a smooth cutoff $\chi$ equal to one through $.413$
+and zero from $.415$ onwards. On the part weighted by
+$\chi(u)\chi(v)$ we have
+\[
+ 4|u-v|\le4(.415-.37498)=.16008<.170\le1-u-v .
+\]
+Thus the ordinary row comparison applies. On the complementary part
+$v\ge .413$ after ordering. For $u+v\le1$ we have
+\[
+ F_{625}(u,v)\ge v\log25-(1-v)\log2-\Ent(2-v,v)>.01267 .
+\]
+The lower bound increases with $v$, since its derivative is
+$\log(25v(2-v)/(2(1-v)^2))>0$. Above the line use the same
+progression input. All displayed decimal bounds can be checked by
+reducing each logarithm to arguments $1\le x\le2$ using powers of two.
+For $z=(x-1)/(x+1)$ the sum $2\sum_{i=0}^{39}z^{2i+1}/(2i+1)$
+underestimates $\log x$ by at most $2z^{81}/(81(1-z^2))$.
+
+The strict inequalities give an open cover of each compact support
+after reflection. Take products of sufficiently fine smooth
+one-dimensional partitions of unity, so each closed support rectangle
+lies in a single region. Use \eqref{ext:transfer} on the progression
+and geometric rectangles and the rough comparison directly on the
+row rectangles. Taking $n\to\infty$, then $\kappa\downarrow0$, then
+$\tau\downarrow0$ gives \eqref{ext:target}.
+\end{proof}
+
+Consequently, if \eqref{ext:target} is available for $p\ge389$ and
+for odd $q\ge709$, Proposition~\ref{ext:bridge} under its hypotheses
+extends it to every fixed odd prime power $q\ge389$. The union concerns
+only $\lambda=1$ in $N_{n,\lambda}(q;h)$.
+
+
+\section{A fixed anchor and the ordinary shifts over \texorpdfstring{$\F_{331}$}{F331}}\label{sec:anchor}
+
+Here $\lambda=1$, $Y=X+h$, $0\ne h\in V_n$, and $R=\deg\rad h$.
+The number of distinct geometric roots of $h$ enters the estimate separately
+from $\deg h$. We keep both quantities until the last step. All the
+conclusions in this section are conditional on the inputs specified below.
+
+\begin{proposition}[Ordinary shifts, conditional]\label{anc:result}
+Assume the analytic reduction and the geometric estimates below, including
+the additional analytic inputs indicated for characteristics $17$ and $19$
+in the respective rows. For each fixed $q=p^f$ in the table,
+\begin{equation}\label{anc:limit}
+ \lim_{n\to\infty}\sup_h
+ \left|\frac{n^2N_{n,1}(q;h)}{q^n\Ss_q(h)}-1\right|=0,
+\end{equation}
+where the supremum runs over the nonzero shifts of degree less than $n$
+subject to the restrictions in the second column.
+\[
+\begin{array}{ll}
+\toprule
+\text{Field condition}&\text{Additional restrictions}\\
+\midrule
+p\ge331 & \text{none}\\
+p\ge239 & R\le n/50,\quad \deg h\le n/2\\
+p=17,\ q\ge289 & R\le n/100,\quad \deg h\le n/2\\
+q=361 & R\le 2n/5\\
+\bottomrule
+\end{array}
+\]
+In particular, each row includes every fixed nonzero shift for all
+sufficiently large $n$.
+\end{proposition}
+
+\subsection{The analytic reduction with the original weights}
+
+For an integer $a$ and a smooth function $\phi$ put
+\[
+ \Gamma_a(X)=\sum_{\substack{E\mid X\\\deg E=a}}\mu(X/E),
+ \qquad
+ \Gamma_\phi(X)=\sum_{a=0}^n\phi(a/n)\Gamma_a(X),
+\]
+with monic divisors throughout. Set $\alpha=(p+1)/(p^2+1)$ and
+$g(u)=u+\alpha(1-2u)$. The two open regions used here are
+\begin{align*}
+ \Omega_-&=\{(u,v):(1+\alpha)/(3+2\alpha)<u,\quad
+        g(u)<v<\min(3/8,4u-1)\},\\
+ \Omega_+&=\{(u,v):3/8<u,\quad g(u)<v<(3-2u)/5\}.
+\end{align*}
+Both satisfy $u\le v$, $u<3/7$ and $v\le9/20$. Exchanging $X$ and $Y$
+replaces $h$ by $-h$ and preserves all four shift conditions.
+
+\subsubsection*{Analytic hypothesis}
+We assume the following implication of the sieve comparison and the
+estimates for the boundary strips. To obtain \eqref{anc:limit} it suffices,
+in both orientations, to establish
+\begin{equation}\label{anc:smooth}
+ \sup_h\frac{n^2}{\Ss_q(h)}
+ \left|q^{-n}\sum_{X\in\M_n}
+       J(X)\Gamma_\phi(X)\Gamma_\psi(X+h)\right|=o(1)
+\end{equation}
+for fixed smooth product weights supported in interior rectangles of
+the two regions. One may subdivide by a finite smooth partition on
+compact subsets and choose either $J=1$ or $J=\one_{(X,h)=1}$ on each
+whole rectangle. This hypothesis includes approximation of the factors
+$(u-1/3)(v-1/3)$ in the signed difference of the positive and negative
+regions. The order of limits is $n\to\infty$ with the weights and
+roughness cutoff $\kappa$ fixed, then $\kappa\downarrow0$, then refinement
+of the rectangles and removal of the boundary strips.
+For $p=17$ we additionally assume the positive region can be restricted to
+\begin{equation}\label{anc:cut}
+ u\le\max\left\{\frac{9-8\alpha}{22-16\alpha},
+                       \frac{3-6\alpha}{7-12\alpha}\right\}.
+\end{equation}
+The extra estimate for $q=361$ is stated below where it is used.
+
+\subsection{Geometric hypotheses and the choice of anchor}
+
+Write $k=(1-u)n$ and $l=(1-v)n$ at integral degrees $un,vn$.
+For a fixed monic polynomial $A$ of degree $n-d$, let $V(A)$ be the
+space of ordered roots of the two monic polynomials $P,Q$ satisfying
+$Q=AP+h$, with $\deg P=d$ and $\deg Q=n$. Repetitions are allowed.
+Write $\beta(A,K,l;i)$ for the multiplicity in
+$H_c^{d+i}(V(A)_{\overline{\F}_q},\overline{\Q}_{\ell})$, $\ell\ne p$,
+of the character
+\[
+ (\sgn_K\boxtimes\one_{d-K})\boxtimes
+ (\sgn_l\boxtimes\one_{n-l})
+\]
+of the corresponding product of four symmetric groups. For generic
+parameters the cohomology is taken over a geometric generic point.
+Call the sign labels red and the remaining labels white. Impossible
+indices have multiplicity zero. Put $b_j=\beta(1,k,l;j)$.
+
+The finite root map gives the trace
+$(-1)^{k+l}\Gamma_{un}(X)\Gamma_{vn}(Y)$ on this character space.
+Indeed a transposition kills a choice with two red labels at the same
+root. The remaining Frobenius-stable red choices correspond to squarefree
+divisors, with permutation sign giving the indicated M\"obius factors.
+Affine complete intersection vanishing, the trace formula and the weight
+bound on the original graph give
+\begin{equation}\label{anc:trace}
+ q^{-n}\left|\sum_{X\in\M_n}\Gamma_{un}(X)\Gamma_{vn}(X+h)\right|
+ \le\sum_{j=0}^n b_j q^{-(n-j)/2}.
+\end{equation}
+Subsequent geometric restrictions serve only to bound multiplicities.
+
+For positive $r,x,y$ define
+\begin{gather*}
+ \xi=\frac{x}{1+x},\qquad \eta=\frac{y}{1+y},\qquad
+ B=1+(1+r)y,\qquad C=\frac{1+(1+r)x}{r},\\
+ D=1-\xi\eta r^2,\qquad H=CB/D,\qquad W=x(1+\eta r)/D.
+\end{gather*}
+We require
+\begin{equation}\label{anc:radius}
+ \begin{gathered}
+ 0<r<1,\qquad 0<y<1<xy,\qquad 1<W<CD,\\
+ 1-(\xi+\eta+\xi\eta)r^2-2\xi\eta r^3>0.
+ \end{gathered}
+\end{equation}
+In particular $0<D<1$. We assume the following uniform geometric
+estimates. They include the necessary comparisons under specialization,
+the vanishing at a fixed generic point, and the bounds from general flags.
+We do not prove these inputs here.
+
+\begin{enumerate}[label=\textup{(G\arabic*)},leftmargin=3em]
+\item For $j\le 4+\lfloor n/p\rfloor$ one has
+$b_j\ll (40/3)^n(5/4)^j$. Above this range one may bound $b_j$ by
+the multiplicity for generic root positions of $h$ with its multiplicities
+unchanged. Nonvanishing requires $n-R\ge j+1$ when $k+l-2\ge n$.
+
+\item For $1\le c\le i\le d$ one has
+\begin{equation}\label{anc:rows}
+ \beta(A,K,l;i)\le
+ \sum_{\mathcal T}
+ \beta\left(A\prod_{\nu=1}^s(t-\gamma_\nu),K-b,l;i-c\right).
+\end{equation}
+Here $t$ is the polynomial variable. The $\gamma_\nu$ are independent
+generic positions over all preceding parameters. Each multiset
+$\mathcal T$ of $c$ pairs $(s_a,b_a)$ with $s_a\ge1$ and
+$0\le b_a\le s_a$ occurs once, with $s=\sum_a s_a\le d$ and
+$b=\sum_a b_a$. In the intersection complex the degree $s-c$ and
+the generic fibre shift $[s]$ give the offset $i-c$. Counting each
+multiset once requires equivariance under simultaneous permutations
+of labels and parameters, retaining the characters on the unused labels.
+
+\item After the first application with $c=1$, denote the number of
+positions by $T$, and choose one of them, $\theta$, as anchor. Put
+$U=\prod_{\nu=2}^T(t-\gamma_\nu)$, $\theta=\gamma_1$ and $K=k-b$.
+For $j>4+\lfloor n/p\rfloor$ and $j-1\le n-T$, set
+\begin{equation}\label{anc:e}
+ e=\left\lfloor\frac{p(j-4-\lfloor(n-T)/p\rfloor)+1}{p-1}
+        \right\rfloor,\qquad j'=j-1-e .
+\end{equation}
+We assume the relative vanishing and purity estimate in the form
+\[
+ \beta(U(t-\theta),K,l;j-1)
+ \le \beta(U(t-\theta)^{1+e},K,l;j').
+\]
+This moves $e$ white labels to the anchor. It is a statement on the
+geometric generic fibre with $\theta$ fixed, before taking cohomology
+along the parameter curve.
+
+\item For the resulting fixed factors $A$ of degree $L$ with $Z$
+distinct positions, the required general flag and lifting estimate is
+\begin{equation}\label{anc:flag}
+ \beta(A,K,l;1)\le n^{O(1)}x^{-K}y^{-l}H^n C^{-L}
+ (W/x)^Z D^{\min(n-R,\,2n-\deg h-L)} .
+\end{equation}
+The exponent assumes that the lift retains
+$\min(\deg h-R,n-L)$ root coincidences of $h$.
+\end{enumerate}
+
+\subsection{Combining the multiplicity estimates}
+
+Consider $j>4+\lfloor n/p\rfloor$ with $b_j>0$.
+After one row of \eqref{anc:rows}, any contributing term satisfies
+$e\le n-T-K\le un$. From \eqref{anc:e} we obtain
+\begin{equation}\label{anc:cap}
+ j\le un+(1-u)n/p+O(1),\qquad
+ 3\le j'\le (n-j)/(p-1)+O(1).
+\end{equation}
+Indeed $p\lfloor(n-T)/p\rfloor\le n-T$ gives the upper bounds
+by using $e$ greater than the unfloored expression minus one.
+For the lower bound use $j-1\le n-T$ in \eqref{anc:e}, which gives
+$e\le j-4$. Also $j'\le n-T-e$. Apply \eqref{anc:rows} with
+$c=j'-1$ and write $s=j'-1+\rho$ for the number of new positions,
+of which $b'$ are red. Then
+\[
+ L=T+e+s=T+j-2+\rho,\qquad Z=T+s,\qquad b+b'\le Z .
+\]
+Set $M_j=\min(n-R,2n-\deg h-j)$. The exponent of $D$ in
+\eqref{anc:flag} is at least $M_j-T-\rho$. Thus with $K=k-b-b'$
+in that estimate, the factor multiplying
+$n^{O(1)}x^{-k}y^{-l}H^n C^{-j}D^{M_j}$ is at most
+\[
+ C^2\left(\frac{W}{CD}\right)^{T+\rho} W^{j'-1}.
+\]
+The number of multisets in \eqref{anc:rows} is $\exp(o(n))$ since
+$\prod_{a\ge1}(1-w^a)^{-(a+1)}$ converges for every $0<w<1$.
+Using \eqref{anc:radius} and \eqref{anc:cap} yields
+\begin{equation}\label{anc:rank}
+ b_j\le \exp(o(n))x^{-k}y^{-l}H^n C^{-j}
+             D^{M_j}W^{(n-j)/(p-1)} .
+\end{equation}
+
+\subsection{Parameter choices and proof of Proposition~\ref{anc:result}}
+
+Choose $u_*,v_*$ so that $u\le u_*$ and
+$(1-u)\log x+(1-v)\log y\ge (1-u_*)\log x+(1-v_*)\log y$.
+For the first two rows take $u_*=v_*=3/7$ since $v\ge u$ and $xy>1$.
+For $p=17$ take $u_*=(3-6\alpha)/(7-12\alpha)$ and $v_*=g(u_*)$.
+This $u_*$ exceeds both $3/8$ and the first entry in \eqref{anc:cut}.
+Along $v=g(u)$ the derivative of the logarithmic expression is
+$-\log x-(1-2\alpha)\log y<0$, and increasing $v$ increases the expression.
+
+Let $z=j/n$ and $\tau=u_*+(1-u_*)/p$. Here
+$u_*+1/p<1/2$, so $z\le\tau+O(1/n)<1/2$ in \eqref{anc:rank}.
+If $\delta(z)\le M_j/n$, the logarithmic saving per degree in
+\eqref{anc:trace} is at least $S(z)-o(1)$ in the high range and
+$S_{\rm low}-o(1)$ in the low range, where
+\begin{align}
+ S(z)&=(1-z)\left(\tfrac12\log q-\tfrac{\log W}{p-1}-\log C\right)
+       +(1-u_*)\log x+(1-v_*)\log y \notag\\
+     &\hspace{2em}{}-\log B+(1-\delta(z))\log D,\label{anc:saving}\\
+ S_{\rm low}&=\tfrac12(1-1/p)\log q-\log(40/3)-p^{-1}\log(5/4).
+ \label{anc:low}
+\end{align}
+For unrestricted shifts take $\delta=z$ by (G1) and $2j<n$.
+When $R\le wn$ and $\deg h\le n/2$, take $\delta=1-w$.
+Each resulting $S$ is affine. The table gives lower bounds multiplied
+by $10^9$ and rounded down for the smallest $q,p$ in each row.
+\[
+\begin{array}{cccrrr}
+\toprule
+(q,p)&(r,x,y)&\delta&S_{\rm low}&S(0)&S(\tau)\\
+\midrule
+(331,331)&(.6466,5.515,.6347)&z&301353343&737232&626464\\
+(239,239)&(.685,5.64,.73)&49/50&135573918&2051127&2444424\\
+(289,17)&(.692,5.49,.699)&99/100&63160478&1548381&1332379\\
+\bottomrule
+\end{array}
+\]
+Increasing $q$ or $p$ with the displayed parameters and degree bounds
+fixed increases the pointwise savings and cannot enlarge $[0,\tau]$.
+In particular the first row covers the whole interval for $q=331$
+with $J=1$.
+
+\subsubsection*{The field of order $361$}
+Set $p=19$, $u_*=0.41723$ and $v_*=g(u_*)$, so $\alpha=20/362$.
+For $u\le u_*$ we have $\tau=425507/950000$.
+The hypothesis $R\le2n/5$ alone permits
+$\delta(z)=\min(3/5,1-z)$ since $\deg h<n$.
+Here $10^9 S_{\rm low}>187456943$. The two affine pieces of
+\eqref{anc:saving} give the following scaled lower bounds.
+\[
+\begin{array}{ccrr}
+\toprule
+{}[a,b]&(r,x,y)&10^9 S(a)&10^9 S(b)\\
+\midrule
+{}[0,2/5]&(.61215,5.239,.63968)&44692538&5939374\\
+{}[2/5,\tau]&(.66,7,.66)&8170303&6838942\\
+\bottomrule
+\end{array}
+\]
+For $u\ge u_*$ we additionally assume the progression estimate for
+the correlation with $J=\one_{(X,h)=1}$, with logarithmic saving
+per degree at least
+\[
+ \begin{aligned}
+ \mathcal F_q(u,v)-o(1)&=\tfrac v2\log q-\Ent(1-v,u)-\Ent(2-v,v)-o(1),\\
+ \Ent(a,b)&=a\log a-b\log b-(a-b)\log(a-b).
+ \end{aligned}
+\]
+This input requires squarefree moduli and unit residue classes in the
+progression sums, with the counted degree at least the modulus degree.
+It includes control of the divisor terms introduced by coprimality
+that exceed this degree range.
+The partial derivatives of $\mathcal F_q$ are
+$\log(u/(1-u-v))$ and
+$\log(\sqrt q\,v(2-v)/(4(1-v)(1-u-v)))$, both positive here.
+Thus $10^9\mathcal F_{361}(u,v)\ge
+10^9\mathcal F_{361}(u_*,v_*)>53134$.
+
+All displayed decimal parameters are rational. The inequalities in
+\eqref{anc:radius} follow by substitution. To reproduce the logarithmic
+bounds, reduce each argument by powers of two to $1\le a\le2$ and put
+$w=(a-1)/(a+1)$. Use
+\[
+ 0\le\log a-2\sum_{i=0}^{24}\frac{w^{2i+1}}{2i+1}
+ \le \frac{2w^{51}}{51(1-w^2)}
+\]
+also for $\log 2$, choosing the appropriate endpoint for each signed term.
+
+The positive margins absorb the $O(1/n)$ endpoint changes and the
+subexponential factors. Summing over $j$ and both marked degrees,
+and using $\Ss_q(h)\ge\Ss_q(1)>0$, proves \eqref{anc:smooth}.
+At $u=u_*$ for $q=361$ the strict margins allow overlapping rectangles,
+each using a single choice of $J$. The assumed analytic reduction now
+gives \eqref{anc:limit}. The limiting argument yields a relative $o(1)$
+for the prime count, without an exponential error term.
+
+
+\section{Proof of the main theorem and verification of the bounds}\label{sec:checks}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary} under the stated inputs]
+In characteristic three use Theorem~\ref{thm:char3-main} with
+$\lambda=1$. In characteristic at least $331$, the deductions in
+Propositions~\ref{mul:claim} and~\ref{anc:result} cover the prime fields
+in Table~\ref{tab:scope}. For a proper odd prime power of characteristic
+at least five and order at least $1087$, use Proposition~\ref{prop:large}.
+To enumerate the remaining proper prime powers in $[389,1087)$,
+note that a square must have prime base in $[20,32]$, hence
+$23,29$ or $31$. There is no prime cube in the interval, since
+$7^3=343$ and $11^3=1331$. The only fourth power is $5^4=625$,
+and $5^5>1087$. Thus the list is
+\[
+ 529=23^2,\qquad 625=5^4,\qquad 841=29^2,\qquad 961=31^2 .
+\]
+The first two are covered by Proposition~\ref{ext:bridge} and the other
+two by the final estimate in \S\ref{sec:medium-large}.
+The restricted assertions are exactly the last three rows of
+Proposition~\ref{anc:result}. This proves the conditional implication.
+\end{proof}
+
+\subsubsection*{What the range leaves open}
+The complement of the full translation range among odd field orders
+has $72$ members. It consists of the $64$ primes between $5$ and $317$
+inclusive and the eight proper prime powers
+\[
+ 25,\quad49,\quad121,\quad125,\quad169,\quad289,\quad343,\quad361 .
+\]
+This is a count relative to Theorem~\ref{thm:ordinary}. It measures
+neither the number of exceptions at one degree nor the coverage for
+all unit slopes. In particular the theorem gives no asymptotic for
+the shift $1$ over $\F_5$ or $\F_7$.
+
+\subsubsection*{Finite verification}
+The optional companion scripts use Python's standard library with
+assertions enabled. The manuscript itself compiles without them.
+The script \texttt{check\_regions.py} verifies the characteristic-three
+region inclusions and $1961$ low-degree types. The progression and
+coefficient margins are recorded in \texttt{107\_check.py},
+\texttt{182i\_check.py}, \texttt{212\_check.py} and
+\texttt{213\_check.py}. The anchor calculation and the restricted
+range over $\F_{361}$ can be checked with \texttt{249\_check.py},
+\texttt{250\_check.py} and \texttt{255a\_check.py}.
+Where a historical script also prints a field count, the count refers
+to the particular estimates tested by that script.
+
+For the interval computations one may reduce the argument of each
+logarithm to $1\le x\le2$ by extracting powers of two. With
+$t=(x-1)/(x+1)$ the first $L$ terms of
+$2\sum_{j\ge0}t^{2j+1}/(2j+1)$ give a lower bound for $\log x$
+with error at most $2t^{2L+1}/((2L+1)(1-t^2))$.
+This tests strict inequalities independently of binary floating-point
+rounding. It does not check a sheaf-theoretic comparison or a uniform
+sieve estimate.
+
+\subsubsection*{Provenance and review}
+This revision draws on the author's earlier manuscripts
+\cite{Shen2026F3,ShenOdd} and subsequent working notes on ordinary
+translations. AI systems assisted with derivation, editing and numerical
+checks. Some of the arguments use unpublished sources. The integrated
+estimates in characteristic three, the removal of the sieve and the
+geometric bounds for the marked-root strata require separate scrutiny.
+The account here is a research draft.
+
+
+\subsection{Dependence on the hypotheses}
+The following table separates the implications in the text from the
+uniform estimates on which they depend. Each entry refers to ordinary
+translations unless the slope is explicitly allowed to vary.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.71\linewidth}@{}}
+\toprule
+Range & Estimates needed before applying the numerical bounds\\
+\midrule
+$3^k$, all slopes &
+The four comparisons in Hypothesis~\ref{inp:four}, with both endpoint
+orientations, the positive moment and the reflection estimate after
+sieving.\\
+$q\ge1087$, $p\ge5$ &
+The long--short comparison and progression transfer of
+Hypothesis~\ref{inp:transfer}, with the common factors of $h$ retained.\\
+$841$, $961$ &
+The short--short comparison and the auxiliary coefficient estimate
+of Hypothesis~\ref{inp:block}, including the estimate for exceptional strata.\\
+$529$, $625$ &
+The near-diagonal comparison \eqref{ext:row}, with its wider range for
+$529$, and the geometric estimate \eqref{ext:hook} in that field.\\
+$p\ge337$ &
+The transfer \eqref{mul:transfer}, specialization in the middle
+degrees and the multiplicity estimates of \S\ref{sec:multiplicity}.\\
+$331$ and the restricted rows &
+The analytic reduction and the geometric hypotheses in
+\S\ref{sec:anchor}, with the additional conditions in
+characteristics $17$ and $19$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Chen2026}
+Sihan Chen, \emph{Critical polynomials and factorization patterns}, December
+  2026, Preprint (13 December 2026), \texttt{Hexagon:2612.01695v1}, CC BY 4.0.
+
+\bibitem{Gorodetsky2020}
+Ofir Gorodetsky, \emph{Mean values of arithmetic functions in short intervals
+  and in arithmetic progressions in the large-degree limit}, Mathematika
+  \textbf{66} (2020), 373--394, \texttt{arXiv:1810.00483v2}.
+
+\bibitem{Hayes1965}
+David~R. Hayes, \emph{The distribution of irreducibles in
+  {$\mathrm{GF}[q,x]$}}, Trans. Amer. Math. Soc. \textbf{117} (1965), 101--127.
+
+\bibitem{Paper17}
+{OurGoldbachProofs}, \emph{Small-$q$ twin primes and {G}oldbach over
+  $\mathbb{F}_q[t]$ ({M}anuscript 17)}, December 2026, Anonymous manuscript,
+  GitHub repository \texttt{OurGoldbachProofs/anon-manuscript}, commit
+  \href{https://github.com/OurGoldbachProofs/anon-manuscript/tree/ec0d9d82beea7b9b29602520a520a58a34f10c32}{\texttt{ec0d9d8}}.
+
+\bibitem{Pellet1878}
+Auguste-{\'E}lie Pellet, \emph{Sur la d\'ecomposition d'une fonction enti\`ere
+  en facteurs irr\'eductibles suivant un module premier $p$}, C. R. Acad. Sci.
+  Paris \textbf{86} (1878), 1071--1072.
+
+\bibitem{Sawin2024}
+Will Sawin, \emph{Square-root cancellation for sums of factorization functions
+  over squarefree progressions in $\mathbb{F}_q[t]$}, Acta Math. \textbf{233}
+  (2024), no.~2, 285--418. \href{https://arxiv.org/pdf/2102.09730\#page=6}{Theorem 1.7}.
+
+\bibitem{SawinShusterman2022}
+Will Sawin and Mark Shusterman, \emph{On the {C}howla and twin primes
+  conjectures over $\mathbb{F}_q[t]$}, Ann. of Math. (2) \textbf{196} (2022),
+  no.~2, 457--506.
+
+\bibitem{Shen2026F3}
+Zihao Shen, \emph{Uniform asymptotic twin primes and binary {G}oldbach
+  representations in $\mathbb{F}_3[t]$, and uniform positive proportion over
+  every fixed odd finite field}, December 2026, Working Preprint v2.0 (16
+  December 2026).
+
+\bibitem{ShenOdd}
+Zihao Shen, \emph{Uniform same-degree prime pairs and binary Goldbach over
+all fixed odd finite fields $\mathbb F_q[T]$}, working manuscript,
+17 December 2026. \href{https://github.com/QSSXHH/fq-char3-exp-two-point-chowla-uniform/tree/929c40c852d8545da0b718fd2d38d71a47dce50d}{Archived version}.
+
+\bibitem{Weil1948}
+Andr\'e Weil, \emph{On some exponential sums}, Proc. Natl. Acad. Sci. USA
+  \textbf{34} (1948), no.~5, 204--207.
+
+\end{thebibliography}
+\end{document}

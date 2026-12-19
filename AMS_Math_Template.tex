@@ -1,0 +1,87 @@
+\documentclass[11pt,reqno]{amsart}
+% Standalone mathematical preprint. Compile with pdfLaTeX until references settle.
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array,enumitem}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdfauthor={Zihao Shen},
+  pdftitle={Title of the paper},
+  pdfdisplaydoctitle=true,
+  pdfborder={0 0 0},
+  linkbordercolor={0 0 0},citebordercolor={0 0 0},urlbordercolor={0 0 0}
+}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=2pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Replace the title in the PDF metadata above as well as in the title below.
+\newcommand{\F}{\mathbb{F}}
+\title[Short running title]{Title of the paper}
+\newcommand{\institution}{University of Oxford}
+\author[Zihao Shen]{Zihao Shen\\\textit{\NoCaseChange{\institution}}}
+\address{\institution}
+\date{\today}
+% \email{...}
+% \subjclass[2020]{Primary 11T55}
+% \keywords{Finite fields, irreducible polynomials}
+
+\begin{document}
+\begin{abstract}
+State the problem, the main result, its hypotheses and the method of proof.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+Introduce the problem and explain its relation to the literature.
+
+\begin{theorem}\label{thm:main}
+State the main theorem, including the range of the parameters.
+\end{theorem}
+
+\section{Preliminaries}\label{sec:preliminaries}
+\begin{definition}\label{def:notation}
+Introduce the notation used in the proof.
+\end{definition}
+
+\begin{lemma}\label{lem:aux}
+State the auxiliary result.
+\end{lemma}
+\begin{proof}
+Give the argument here.
+% \begin{equation}\label{eq:factorization}
+%   X^{q^n}-X=\prod_{d\mid n}\ \prod_{\substack{P\text{ monic irreducible}\\
+%   \deg P=d}}P(X).
+% \end{equation}
+\end{proof}
+
+\section{Proof of the main theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Explain how Lemma~\ref{lem:aux} gives the result.
+\end{proof}
+
+% \section*{Acknowledgments}
+% \begin{thebibliography}{99}
+% \bibitem{key}
+% Author, \emph{Title of the article}, Journal \textbf{volume} (year), pages.
+% \end{thebibliography}
+\end{document}
